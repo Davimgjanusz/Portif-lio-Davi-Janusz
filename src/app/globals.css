@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Tokens de cor por tema: azul no modo claro, vermelho no modo escuro. */
+  :root {
+    color-scheme: light;
+    --accent: 37 99 235; /* blue-600 */
+    --accent-strong: 29 78 216; /* blue-700 */
+    --accent-text: 37 99 235; /* blue-600 */
+    --dot: 71 85 105; /* slate-600 */
+    --ring-offset: 248 250 252; /* slate-50 */
+  }
+
+  .dark {
+    color-scheme: dark;
+    --accent: 239 68 68; /* red-500 */
+    --accent-strong: 220 38 38; /* red-600 */
+    --accent-text: 248 113 113; /* red-400 */
+    --dot: 148 163 184; /* slate-400 */
+    --ring-offset: 9 13 22; /* #090D16 */
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased transition-colors duration-300;
+  }
+
+  .dark body {
+    @apply bg-[#090D16] text-slate-50;
+  }
+
+  ::selection {
+    background-color: rgb(var(--accent) / 0.22);
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .section-shell {
+    @apply scroll-mt-24 py-20 sm:py-28;
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-slate-200 bg-white transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900/80;
+  }
+
+  .text-muted {
+    @apply text-slate-600 dark:text-slate-400;
+  }
+
+  .eyebrow {
+    @apply text-accent-text text-xs font-semibold uppercase tracking-[0.18em];
+  }
+
+  /* Mensagens de erro: âmbar no escuro para não competir com o vermelho de destaque. */
+  .text-error {
+    @apply text-xs font-medium text-red-600 dark:text-amber-400;
+  }
+
+  .btn-base {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--accent))] focus-visible:ring-offset-2 focus-visible:ring-offset-[rgb(var(--ring-offset))] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply btn-base bg-accent hover:bg-accent-strong px-5 py-3 text-white shadow-sm hover:shadow-md;
+  }
+
+  .btn-secondary {
+    @apply btn-base border border-slate-300 bg-white px-5 py-3 text-slate-700 hover:border-slate-400 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-800;
+  }
+
+  .btn-whatsapp {
+    @apply btn-base bg-emerald-500 px-5 py-3 text-white shadow-sm hover:bg-emerald-600 hover:shadow-md;
+  }
+
+  .field-input {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-[rgb(var(--accent))] focus:ring-2 focus:ring-[rgb(var(--accent)/0.2)] dark:border-slate-700 dark:bg-slate-950/60 dark:text-slate-50 dark:placeholder:text-slate-500;
+  }
+
+  .field-label {
+    @apply mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300;
+  }
+
+  /*
+   * Textura de fundo: sem padrão geométrico repetitivo.
+   * Camada 1 — gradientes amplos e difusos na cor do tema.
+   * Camada 2 — grão fino (feTurbulence), quase imperceptível, que tira o
+   * aspecto "chapado" do fundo sem desenhar forma nenhuma.
+   */
+  .texture-glow {
+    background-image:
+      radial-gradient(
+        60rem 34rem at 78% -12%,
+        rgb(var(--accent) / 0.15),
+        transparent 62%
+      ),
+      radial-gradient(
+        46rem 30rem at 6% 112%,
+        rgb(16 185 129 / 0.1),
+        transparent 60%
+      );
+  }
+
+  .texture-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    opacity: 0.03;
+  }
+
+  .dark .texture-grain {
+    opacity: 0.055;
+    filter: invert(1);
+  }
+}
