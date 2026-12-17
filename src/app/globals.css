@@ -15,8 +15,8 @@
 
   .dark {
     color-scheme: dark;
-    --accent: 239 68 68; /* red-500 */
-    --accent-strong: 220 38 38; /* red-600 */
+    --accent: 220 38 38; /* red-600: branco legível em cima */
+    --accent-strong: 185 28 28; /* red-700 */
     --accent-text: 248 113 113; /* red-400 */
     --dot: 148 163 184; /* slate-400 */
     --ring-offset: 9 13 22; /* #090D16 */
@@ -42,11 +42,11 @@
 
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+    @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8;
   }
 
   .section-shell {
-    @apply scroll-mt-24 py-20 sm:py-28;
+    @apply scroll-mt-20 py-24 sm:py-32;
   }
 
   .card-surface {
@@ -57,8 +57,13 @@
     @apply text-slate-600 dark:text-slate-400;
   }
 
+  .titulo-secao {
+    @apply font-display text-[clamp(2.1rem,4.6vw,3.75rem)] font-bold leading-[1.04] tracking-[-0.025em] text-slate-900 dark:text-slate-50;
+    text-wrap: balance;
+  }
+
   .eyebrow {
-    @apply text-accent-text text-xs font-semibold uppercase tracking-[0.18em];
+    @apply text-accent-text text-sm font-semibold;
   }
 
   /* Mensagens de erro: âmbar no escuro para não competir com o vermelho de destaque. */
@@ -67,11 +72,11 @@
   }
 
   .btn-base {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--accent))] focus-visible:ring-offset-2 focus-visible:ring-offset-[rgb(var(--ring-offset))] disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-[10px] text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--accent))] focus-visible:ring-offset-2 focus-visible:ring-offset-[rgb(var(--ring-offset))] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-primary {
-    @apply btn-base bg-accent hover:bg-accent-strong px-5 py-3 text-white shadow-sm hover:shadow-md;
+    @apply btn-base bg-accent hover:bg-accent-strong px-5 py-3 text-white;
   }
 
   .btn-secondary {
@@ -79,45 +84,308 @@
   }
 
   .btn-whatsapp {
-    @apply btn-base bg-emerald-500 px-5 py-3 text-white shadow-sm hover:bg-emerald-600 hover:shadow-md;
+    @apply btn-base bg-emerald-700 px-5 py-3 text-white hover:bg-emerald-800;
   }
 
   .field-input {
-    @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-[rgb(var(--accent))] focus:ring-2 focus:ring-[rgb(var(--accent)/0.2)] dark:border-slate-700 dark:bg-slate-950/60 dark:text-slate-50 dark:placeholder:text-slate-500;
+    @apply w-full rounded-[10px] border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 outline-none transition-colors placeholder:text-slate-500 focus:border-[rgb(var(--accent))] focus:ring-2 focus:ring-[rgb(var(--accent)/0.2)] sm:text-sm dark:border-slate-700 dark:bg-slate-950/60 dark:text-slate-50 dark:placeholder:text-slate-500;
   }
 
   .field-label {
     @apply mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300;
   }
 
-  /*
-   * Textura de fundo: sem padrão geométrico repetitivo.
-   * Camada 1 — gradientes amplos e difusos na cor do tema.
-   * Camada 2 — grão fino (feTurbulence), quase imperceptível, que tira o
-   * aspecto "chapado" do fundo sem desenhar forma nenhuma.
-   */
-  .texture-glow {
-    background-image:
-      radial-gradient(
-        60rem 34rem at 78% -12%,
-        rgb(var(--accent) / 0.15),
-        transparent 62%
-      ),
-      radial-gradient(
-        46rem 30rem at 6% 112%,
-        rgb(16 185 129 / 0.1),
-        transparent 60%
-      );
+  /* ---------- Hero ---------- */
+  .campo-tracos {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    /* Mais leve atrás do texto, some antes da próxima seção. */
+    mask-image: linear-gradient(to right, rgb(0 0 0 / 0.4), #000 60%),
+      linear-gradient(to bottom, #000 70%, transparent);
+    mask-composite: intersect;
   }
 
-  .texture-grain {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-repeat: repeat;
-    opacity: 0.03;
+  @media (max-width: 1023px) {
+    .campo-tracos {
+      opacity: 0.45;
+    }
   }
 
-  .dark .texture-grain {
-    opacity: 0.055;
-    filter: invert(1);
+  .palavra {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    /* Folga para acentos e descendentes não serem cortados pela máscara. */
+    padding: 0.1em 0.04em 0.16em;
+    margin: -0.1em -0.04em -0.16em;
+  }
+
+  .palavra > span {
+    display: inline-block;
+    animation: subir 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i) * 55ms + 80ms);
+  }
+
+  .surgir {
+    animation: surgir 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: var(--espera, 0ms);
+  }
+
+  .inclinar {
+    --ix: 0;
+    --iy: 0;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateY(calc(var(--ix) * 9deg)) rotateX(calc(var(--iy) * -9deg));
+    transition: transform 0.35s ease-out;
+  }
+
+  .inclinar-fundo {
+    position: absolute;
+    inset: 0;
+    border-radius: 1.25rem;
+    background: rgb(var(--accent));
+    transform: translate3d(calc(1.1rem + var(--ix) * -22px), calc(1.1rem + var(--iy) * -22px), -40px);
+    transition: transform 0.35s ease-out;
+  }
+
+  .inclinar-frente {
+    transform: translateZ(46px);
+  }
+
+  /* ---------- Entrada dos blocos ---------- */
+  [data-revelar][data-estado] {
+    transition:
+      opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+
+  [data-revelar][data-estado="oculto"] {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+
+  /* ---------- Luz que segue o cursor ---------- */
+  [data-luz] {
+    position: relative;
+  }
+
+  [data-luz]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent) / 0.14), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  [data-luz]:hover::before {
+    opacity: 1;
+  }
+
+  /* ---------- Linhas de competências ---------- */
+  .linha-stack {
+    position: relative;
+    isolation: isolate;
+    transition: color 0.35s;
+  }
+
+  .linha-stack::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgb(var(--accent-strong));
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* ---------- Cartões de projeto empilhados ---------- */
+  .cartao-projeto {
+    --p: 0;
+    position: relative;
+    color: #fff;
+    border-radius: 1.5rem;
+    transform: scale(calc(1 - var(--p) * 0.06));
+    transform-origin: 50% 0;
+  }
+
+  .cartao-projeto::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: #020617;
+    opacity: calc(var(--p) * 0.45);
+  }
+
+  .btn-claro {
+    @apply btn-base bg-white px-4 py-2.5 text-slate-900 hover:bg-slate-200 focus-visible:ring-white focus-visible:ring-offset-0;
+  }
+
+  .btn-contorno {
+    @apply btn-base border border-white/35 px-4 py-2.5 text-white hover:border-white hover:bg-white/10 focus-visible:ring-white focus-visible:ring-offset-0;
+  }
+
+  .tela-projeto {
+    transition:
+      opacity 0.7s ease,
+      transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .tela-projeto[data-ativa="false"] {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+
+  /* A barra da tela atual enche e, ao terminar, chama a próxima. */
+  .barra-tela {
+    animation: encher var(--duracao) linear both;
+  }
+
+  [data-parado="true"] .barra-tela {
+    animation-play-state: paused;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  .item-pilha {
+    position: sticky;
+    top: calc(5.25rem + var(--i) * 0.75rem);
+  }
+}
+
+/* ---------- Efeitos guiados pela rolagem (onde o navegador suporta) ---------- */
+.progresso-pagina {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@supports (animation-timeline: view()) {
+  .progresso-pagina {
+    animation: encher linear both;
+    animation-timeline: scroll(root);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .leitura {
+      view-timeline: --leitura block;
+    }
+
+    .leitura > span {
+      animation: acender linear both;
+      animation-timeline: --leitura;
+      animation-range: cover calc(14% + var(--i) * 0.55%) cover calc(22% + var(--i) * 0.55%);
+    }
+  }
+}
+
+@keyframes subir {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes encher {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes acender {
+  from {
+    opacity: 0.22;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Troca de tema em círculo ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: abrir-circulo 0.65s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@keyframes abrir-circulo {
+  from {
+    clip-path: circle(0 at var(--tema-x, 100%) var(--tema-y, 0));
+  }
+  to {
+    clip-path: circle(var(--tema-raio, 150%) at var(--tema-x, 100%) var(--tema-y, 0));
+  }
+}
+
+/* ---------- Janela de pré-visualização ---------- */
+.janela-demo::backdrop {
+  background: rgb(2 6 23 / 0.75);
+  backdrop-filter: blur(6px);
+}
+
+.janela-demo[open] {
+  animation: surgir 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) {
+  .linha-stack:hover {
+    color: #fff;
+  }
+
+  .linha-stack:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .inclinar,
+  .inclinar-fundo,
+  .cartao-projeto {
+    --ix: 0 !important;
+    --iy: 0 !important;
+    --p: 0 !important;
+  }
+}
+
+@media print {
+  [data-revelar] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

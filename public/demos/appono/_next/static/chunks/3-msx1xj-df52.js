@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,95644,a=>{"use strict";var b=a.i(69094);let c=null,d=()=>c??=import(`/demos/_banco/appono-api.js?v=${b.f.versao}`).catch(a=>{throw c=null,a});a.s(["chamarApi",0,async(a,b)=>(await d()).chamarApi(a,b),"checkout",0,d])}]);

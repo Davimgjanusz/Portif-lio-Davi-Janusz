@@ -20,18 +20,13 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-200 bg-white/60 dark:border-slate-800 dark:bg-slate-900/40">
-      <div className="container-page flex flex-col gap-8 py-12 sm:py-14">
+    <footer className="overflow-hidden border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-[#060910]">
+      <div className="container-page py-14 sm:py-20">
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-          <div className="max-w-md">
-            <p className="font-display text-lg font-bold text-slate-900 dark:text-slate-50">
-              Davi Garcia Machado Janusz
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
-              Tecnologia aplicada à automação de rotinas e à organização de
-              processos operacionais.
-            </p>
-          </div>
+          <p className="max-w-lg text-lg leading-relaxed text-slate-700 sm:text-xl dark:text-slate-300">
+            Tecnologia aplicada à automação de rotinas e à organização de
+            processos operacionais.
+          </p>
 
           <ul className="flex flex-wrap items-center gap-2">
             {socials.map((social) => {
@@ -46,9 +41,9 @@ export default function Footer() {
                     rel={isEmail ? undefined : "noopener noreferrer"}
                     aria-label={social.label}
                     title={social.label}
-                    className="btn-base h-10 w-10 border border-slate-200 bg-white text-slate-600 hover:border-accent/40 hover:text-accent-text dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400"
+                    className="btn-base hover:border-accent hover:bg-accent h-12 w-12 border border-slate-300 text-slate-700 hover:-translate-y-1 hover:text-white dark:border-slate-700 dark:text-slate-300"
                   >
-                    <Icon className="h-[18px] w-[18px]" />
+                    <Icon className="h-5 w-5" />
                   </a>
                 </li>
               );
@@ -56,11 +51,18 @@ export default function Footer() {
           </ul>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-6 sm:flex-row dark:border-slate-800">
-          <p className="text-xs text-muted">
+        <p
+          data-revelar
+          className="mt-14 font-display text-[clamp(2.2rem,5.5vw,4.65rem)] font-bold leading-none tracking-[-0.04em] text-slate-900 sm:mt-20 dark:text-slate-50"
+        >
+          Davi Garcia Machado Janusz
+        </p>
+
+        <div className="mt-10 flex flex-col justify-between gap-2 border-t border-slate-200 pt-6 sm:flex-row dark:border-slate-800">
+          <p className="text-sm text-muted">
             © {year} Davi Garcia Machado Janusz. Todos os direitos reservados.
           </p>
-          <p className="text-xs text-muted">
+          <p className="text-sm text-muted">
             Feito com Next.js, React e Tailwind CSS.
           </p>
         </div>

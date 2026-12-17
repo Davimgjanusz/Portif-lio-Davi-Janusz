@@ -1,24 +1,58 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import Image from "next/image";
 import Typed from "typed.js";
 import { ArrowRight, Code2, MessageCircle } from "lucide-react";
 import { WHATSAPP_LINK } from "@/data/socials";
+import CampoDeTracos from "./efeitos/CampoDeTracos";
+import Contador from "./efeitos/Contador";
+import Inclinar from "./efeitos/Inclinar";
+
+const typedStrings = [
+  "Sistemas web sob medida",
+  "Painéis e dashboards de gestão",
+  "Automação de processos operacionais",
+  "Portais e aplicações modernas",
+];
+
+const stats = [
+  { value: "4", label: "Soluções publicadas" },
+  { value: "100%", label: "Código próprio e documentado" },
+  { value: "24h", label: "Retorno de orçamento" },
+];
+
+/** Cada palavra sobe de trás de uma máscara, em sequência. */
+function Palavras({ texto, inicio = 0 }: { texto: string; inicio?: number }) {
+  return texto.split(" ").map((palavra, indice) => (
+    <Fragment key={indice}>
+      {indice > 0 ? " " : null}
+      <span
+        className="palavra"
+        style={{ "--i": inicio + indice } as React.CSSProperties}
+      >
+        <span>{palavra}</span>
+      </span>
+    </Fragment>
+  ));
+}
+
+const espera = (ms: number) => ({ "--espera": `${ms}ms` }) as React.CSSProperties;
 
 export default function Hero() {
   const typedTargetRef = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
-    if (!typedTargetRef.current) return;
+    const target = typedTargetRef.current;
+    if (!target) return;
 
-    const typed = new Typed(typedTargetRef.current, {
-      strings: [
-        "Sistemas web sob medida",
-        "Painéis e dashboards de gestão",
-        "Automação de processos operacionais",
-        "Portais e aplicações modernas",
-      ],
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      target.textContent = typedStrings[0];
+      return;
+    }
+
+    const typed = new Typed(target, {
+      strings: typedStrings,
       typeSpeed: 55,
       backSpeed: 30,
       backDelay: 1800,
@@ -32,106 +66,111 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="inicio" className="relative overflow-hidden pt-[72px]">
-      {/* Textura de fundo: gradientes difusos + grão fino, sem padrão geométrico. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-      >
-        <div className="texture-glow absolute inset-0" />
-        <div className="texture-grain absolute inset-0" />
-        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent dark:via-slate-700" />
+    <section id="inicio" className="relative isolate overflow-hidden pt-20">
+      <div aria-hidden="true" className="absolute inset-0 -z-10">
+        <CampoDeTracos />
       </div>
 
-      <div className="container-page grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-        <div className="animate-fade-up">
+      <div className="container-page grid items-center gap-x-12 gap-y-14 pb-14 pt-10 sm:pt-14 lg:min-h-[calc(100svh-5rem-6.6rem)] lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)] lg:py-8">
+        <div>
           {/* Badge de status */}
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-            <span className="relative flex h-2 w-2">
+          <span className="surgir inline-flex items-center gap-2.5 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+            <span className="relative flex h-2.5 w-2.5">
               <span className="absolute inline-flex h-full w-full animate-soft-pulse rounded-full bg-emerald-500" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
             </span>
             Disponível para novos projetos e automações
           </span>
 
-          <h1 className="mt-6 font-display text-4xl font-bold leading-[1.12] tracking-tight text-slate-900 sm:text-5xl lg:text-[3.4rem] dark:text-slate-50">
-            Transformo rotinas manuais em{" "}
-            <span className="text-accent-text">sistemas que trabalham por você.</span>
+          <h1 className="mt-5 font-display text-[clamp(2.4rem,5.1vw,4.4rem)] font-bold leading-[1.02] tracking-[-0.035em] text-slate-900 [text-wrap:balance] dark:text-slate-50">
+            <Palavras texto="Transformo rotinas manuais em" />{" "}
+            <span className="text-accent-text">
+              <Palavras texto="sistemas que trabalham por você." inicio={4} />
+            </span>
           </h1>
 
-          <p className="mt-5 flex min-h-[2.25rem] items-center gap-2 font-display text-xl font-semibold text-slate-700 sm:text-2xl dark:text-slate-200">
-            <Code2 className="h-5 w-5 shrink-0 text-emerald-500" />
-            <span ref={typedTargetRef} aria-live="polite" />
+          <p
+            className="surgir mt-6 flex min-h-[2.25rem] items-center gap-2.5 text-xl font-semibold text-slate-800 sm:text-2xl dark:text-slate-200"
+            style={espera(450)}
+          >
+            <Code2 className="h-6 w-6 shrink-0 text-emerald-600 dark:text-emerald-500" />
+            <span>
+              <span ref={typedTargetRef} aria-live="polite" />
+            </span>
           </p>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+          <p
+            className="surgir mt-4 max-w-[38rem] text-base leading-relaxed text-slate-700 sm:text-lg dark:text-slate-300"
+            style={espera(540)}
+          >
             Sou Davi Garcia, desenvolvedor de aplicações web e automação.
             Projeto, publico e mantenho sistemas que organizam processos,
             substituem planilhas manuais e devolvem horas de trabalho a quem
             toca o negócio.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a href="#projetos" className="btn-primary group">
+          <div
+            className="surgir mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
+            style={espera(630)}
+          >
+            <a href="#projetos" className="btn-primary group !px-6 !py-3.5 !text-base">
               Ver projetos e modelos
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
             <a
               href={WHATSAPP_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-whatsapp"
+              className="btn-whatsapp !px-6 !py-3.5 !text-base"
             >
               <MessageCircle className="h-4 w-4" />
               Falar no WhatsApp
             </a>
           </div>
-
-          {/* Prova rápida */}
-          <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-slate-200 pt-6 dark:border-slate-800">
-            {[
-              { value: "4", label: "Soluções publicadas" },
-              { value: "100%", label: "Código próprio e documentado" },
-              { value: "24h", label: "Retorno de orçamento" },
-            ].map((stat) => (
-              <div key={stat.label}>
-                <dt className="font-display text-2xl font-bold text-slate-900 dark:text-slate-50">
-                  {stat.value}
-                </dt>
-                <dd className="mt-1 text-xs leading-snug text-muted">
-                  {stat.label}
-                </dd>
-              </div>
-            ))}
-          </dl>
         </div>
 
         {/* Foto de destaque */}
-        <div className="relative mx-auto w-full max-w-sm animate-fade-up lg:max-w-none">
-          <div
-            aria-hidden="true"
-            className="absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-accent/25 via-transparent to-emerald-500/20 blur-xl"
-          />
-          <div className="relative overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white shadow-xl shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/40">
+        <Inclinar className="surgir mx-auto w-full max-w-[21rem] lg:mr-4 lg:max-w-[23rem]">
+          <div aria-hidden="true" className="inclinar-fundo" />
+          <div className="relative overflow-hidden rounded-[1.25rem] bg-slate-200 dark:bg-slate-800">
             <Image
               src="/images/foto-davi.jpeg"
               alt="Davi Garcia Machado Janusz, desenvolvedor de sistemas web e automações"
               width={1032}
               height={1548}
               priority
-              sizes="(max-width: 1024px) 24rem, 28rem"
-              className="h-auto w-full object-cover"
+              sizes="(max-width: 1024px) 21rem, 23rem"
+              className="aspect-[4/5] w-full object-cover object-top"
             />
           </div>
-          <div className="absolute -bottom-4 left-1/2 w-max -translate-x-1/2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-center shadow-lg dark:border-slate-800 dark:bg-slate-900">
-            <p className="font-display text-sm font-semibold text-slate-900 dark:text-slate-50">
+          <div className="inclinar-frente absolute -bottom-6 -left-3 max-w-[calc(100%+0.75rem)] rounded-xl bg-slate-900 px-4 py-3 text-white shadow-xl shadow-slate-950/20 sm:-left-8 dark:bg-slate-50 dark:text-slate-900">
+            <p className="font-display text-sm font-semibold sm:text-base">
               Davi Garcia Machado Janusz
             </p>
-            <p className="text-xs text-muted">
+            <p className="mt-0.5 text-xs text-slate-300 sm:text-sm dark:text-slate-600">
               Técnico em Informática (FECAP) · Analista de Suporte
             </p>
           </div>
-        </div>
+        </Inclinar>
+      </div>
+
+      {/* Prova rápida */}
+      <div className="border-y border-slate-200 bg-white/80 dark:border-slate-800 dark:bg-slate-900/60">
+        <dl className="container-page grid grid-cols-3 divide-x divide-slate-200 dark:divide-slate-800">
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="flex flex-col gap-x-5 gap-y-1 px-3 py-6 first:pl-0 last:pr-0 sm:px-8 sm:py-7 lg:flex-row lg:items-center"
+            >
+              <dt className="text-accent-text font-display text-3xl font-bold tracking-tight sm:text-5xl lg:shrink-0">
+                <Contador valor={stat.value} />
+              </dt>
+              <dd className="max-w-[11rem] text-xs leading-snug text-muted sm:text-base">
+                {stat.label}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

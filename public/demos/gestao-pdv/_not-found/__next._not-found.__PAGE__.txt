@@ -1,0 +1,34 @@
+1:"$Sreact.fragment"
+2:"/demos/gestao-pdv/_next/static/chunks/450530dqvrvjs.js"
+3:"/demos/gestao-pdv/_next/static/chunks/3x7241drbp2bb.js"
+4:"/demos/gestao-pdv/_next/static/chunks/3m1e2mvanxd0h.js"
+5:"/demos/gestao-pdv/_next/static/chunks/05zodlw1eovhi.js"
+6:I[2751,["$2","$3","$4","$5"],"ConfirmProvider"]
+7:I[39756,["$2","$3","$4","$5"],"default"]
+8:I[37457,["$2","$3","$4","$5"],"default"]
+9:I[64116,["$2","$3","$4","$5"],"ErrorToaster"]
+a:I[21922,["$2","$3","$4","$5"],"SeloDemo"]
+b:I[46696,["$2","$3","$4","$5"],"Toaster"]
+12:I[97367,["$2","$3","$4","$5"],"OutletBoundary"]
+13:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[97367,["$2","$3","$4","$5"],"$16"]
+18:"MetadataBoundary"
+19:I[97367,["$2","$3","$4","$5"],"$18"]
+1a:I[27201,["$2","$3","$4","$5"],"IconMark"]
+:HL["/demos/gestao-pdv/_next/static/chunks/3x0t1yu_4cy19.css","style"]
+d:X
+10:X
+10:C
+11:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:1:props:children:0:props:children:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:children:1:props:children:0:props:children:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:1:props:children:0:props:children:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:children:1:props:children:0:props:children:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],null,["$","$L12",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}],"p":"$@15","v":null,"s":"$d"}}]]
+e:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@f","v":"$10","s":"$d"},"c":"$Q11"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/demos/gestao-pdv/_next/static/chunks/3x0t1yu_4cy19.css","precedence":"next"}],["$","script","script-0",{"src":"/demos/gestao-pdv/_next/static/chunks/450530dqvrvjs.js","async":true}],["$","script","script-1",{"src":"/demos/gestao-pdv/_next/static/chunks/3x7241drbp2bb.js","async":true}],["$","script","script-2",{"src":"/demos/gestao-pdv/_next/static/chunks/3m1e2mvanxd0h.js","async":true}],["$","script","script-3",{"src":"/demos/gestao-pdv/_next/static/chunks/05zodlw1eovhi.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"h-full antialiased","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n              try {\n                const theme = localStorage.getItem('gestao-pdv-theme');\n                if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {\n                  document.documentElement.classList.add('dark');\n                }\n              } catch (e) {}\n            "}}]}],["$","body",null,{"className":"min-h-full flex flex-col bg-background font-sans text-foreground","children":[["$","$L6",null,{"children":["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}],["$","$L9",null,{}],["$","$La",null,{}],["$","$Lb",null,{"position":"top-right","offset":{"top":72,"right":20},"mobileOffset":{"top":64,"right":16,"left":16},"gap":10,"visibleToasts":4,"expand":true,"containerAriaLabel":"Notificações","style":{"--width":"360px"},"toastOptions":{"unstyled":true,"closeButtonAriaLabel":"Fechar notificação"}}]]}]]}]]}],"p":"$@c","v":null,"s":"$d"},"c":"$Qe"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Gestão PDV"}],["$","meta","1",{"name":"description","content":"Sistema interno Gestão PDV de gestão comercial"}],["$","meta","2",{"name":"application-name","content":"Gestão PDV"}],["$","link","3",{"rel":"icon","href":"/demos/gestao-pdv/icon.svg?icon.3z036e9863_2g.svg","sizes":"any","type":"image/svg+xml"}],["$","link","4",{"rel":"apple-touch-icon","href":"/demos/gestao-pdv/apple-icon.png?apple-icon.04v_99hh0hsun.png","sizes":"180x180","type":"image/png"}],["$","$L1a","5",{}]]}]}],null]}],null]}],"p":"$@1b","v":null,"s":"$d"}},"a":"$@1c","u":"$@1d","b":"PQ9aeigc5Ge6KD20K8Ilk"}
+14:null
+d:300
+1d:true
+d:C
+1c:0
+f:"$undefined"
+c:"$undefined"
+1b:"$undefined"
+15:"$undefined"

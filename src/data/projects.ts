@@ -14,7 +14,7 @@ export type Project = {
   liveLabel?: string;
   /** URL alternativa para o preview, quando a pública não for a melhor vitrine. */
   previewUrl?: string;
-  repoUrl: string;
+  repoUrl?: string;
   noDeployBadge?: string;
   /**
    * Rota do demo interativo hospedado no próprio portfólio.
@@ -62,17 +62,14 @@ export const projects: Project[] = [
     demoPath: "/demos/appono",
   },
   {
-    id: "pdvtec-organizacao",
-    title: "PDVTec Organização",
+    id: "gestao-pdv",
+    title: "Gestão PDV",
     category: "modelo",
     typeBadge: "Sistema de Gestão / PDV",
     summary:
       "Sistema administrativo com controle de acesso e fluxos de frente de caixa, estoque e organização comercial. Base sólida para pequenos comércios que querem sair das planilhas manuais.",
     tooltip: "Estrutura demonstrativa, adaptável aos fluxos do seu comércio.",
-    liveUrl: "https://pdvtec-organizacao.vercel.app/login",
-    liveLabel: "Visitar sistema",
-    repoUrl: "https://github.com/Davimgjanusz/pdvtec-organizacao",
-    demoPath: "/demos/pdvtec",
+    demoPath: "/demos/gestao-pdv",
     ctaLabel: "Quero um modelo assim",
     ctaSubject: "Modelo Sistema PDV/Gestão",
     ctaWhatsApp: ctaMessage("Modelo Sistema PDV/Gestão"),

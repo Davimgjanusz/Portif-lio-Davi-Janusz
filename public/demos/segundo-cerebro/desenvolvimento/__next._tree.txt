@@ -1,4 +1,4 @@
-:HL["/demos/segundo-cerebro/_next/static/chunks/0uw1ib1jks-1j.css","style"]
+:HL["/demos/segundo-cerebro/_next/static/chunks/3cpcf0rup47uv.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"desenvolvimento","h":96,"c":"$Q2"}]]
-0:{"b":"lQjRkiIIUzgdT2YsdJiw_","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"K2ln8XY8FUoceUT4UbkNf","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

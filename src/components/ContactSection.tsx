@@ -136,56 +136,54 @@ export default function ContactSection() {
   return (
     <section id="contato" className="section-shell">
       <div className="container-page">
-        <div className="max-w-3xl">
-          <p className="eyebrow">Contato & Orçamentos</p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-50">
-            Vamos estruturar o seu próximo sistema
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
-            Descreva o processo que precisa organizar ou automatizar. Respondo com
-            uma proposta objetiva: escopo, prazo e investimento.
-          </p>
-        </div>
+        <p className="eyebrow">Contato & Orçamentos</p>
+        <h2 className="titulo-secao mt-3 max-w-4xl" data-revelar>
+          Vamos estruturar o seu próximo sistema
+        </h2>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">
+          Descreva o processo que precisa organizar ou automatizar. Respondo com
+          uma proposta objetiva: escopo, prazo e investimento.
+        </p>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-2 lg:gap-8">
+        <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
           {/* Coluna 1 — canais diretos */}
-          <div className="space-y-4">
+          <ul
+            data-revelar
+            className="self-start border-t border-slate-300 dark:border-slate-700"
+          >
             {socials.map((social) => {
               const Icon = socialIcons[social.icon] ?? Mail;
               const isEmail = social.icon === "mail";
 
               return (
-                <div
+                <li
                   key={social.id}
-                  className={`card-surface flex items-center gap-4 p-5 ${
-                    social.highlight
-                      ? "border-emerald-500/40 bg-emerald-500/5 dark:border-emerald-500/30 dark:bg-emerald-500/5"
-                      : ""
-                  }`}
+                  className="group relative flex items-center gap-4 border-b border-slate-300 py-5 dark:border-slate-700"
                 >
                   <span
-                    className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
+                    className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] transition-colors duration-300 ${
                       social.highlight
-                        ? "bg-emerald-500 text-white"
-                        : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                        ? "bg-emerald-700 text-white"
+                        : "group-hover:bg-accent bg-slate-200 text-slate-800 group-hover:text-white dark:bg-slate-800 dark:text-slate-200"
                     }`}
                   >
                     <Icon className="h-5 w-5" />
                   </span>
 
                   <div className="min-w-0 flex-1">
-                    <p className="font-display text-sm font-semibold text-slate-900 dark:text-slate-50">
+                    <p className="text-sm font-medium text-muted">
                       {social.label}
                     </p>
+                    {/* O link cobre a linha inteira. */}
                     <a
                       href={social.href}
                       target={isEmail ? undefined : "_blank"}
                       rel={isEmail ? undefined : "noopener noreferrer"}
-                      className="text-accent-text block truncate text-sm hover:underline"
+                      className="group-hover:text-accent-text block font-display text-[0.95rem] font-bold tracking-tight text-slate-900 transition-colors [overflow-wrap:anywhere] after:absolute after:inset-0 sm:text-xl dark:text-slate-50"
                     >
                       {social.handle}
                     </a>
-                    <p className="mt-0.5 truncate text-xs text-muted">
+                    <p className="mt-0.5 text-sm text-muted">
                       {social.description}
                     </p>
                   </div>
@@ -194,31 +192,35 @@ export default function ContactSection() {
                     <button
                       type="button"
                       onClick={copyEmail}
-                      className="btn-secondary shrink-0 !px-3 !py-2 text-xs"
+                      className="btn-secondary relative z-10 min-h-11 min-w-11 shrink-0 !px-3 !py-2 text-xs"
                       aria-label="Copiar e-mail"
                     >
                       <Copy className="h-3.5 w-3.5" />
-                      Copiar
+                      <span className="max-sm:sr-only">Copiar</span>
                     </button>
                   ) : null}
-                </div>
+                </li>
               );
             })}
-          </div>
+          </ul>
 
           {/* Coluna 2 — formulario */}
-          <div className="card-surface p-6 sm:p-8">
-            <h3 className="font-display text-lg font-bold text-slate-900 dark:text-slate-50">
+          <div
+            data-luz
+            data-revelar
+            className="card-surface self-start p-6 sm:p-10"
+          >
+            <h3 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
               Solicitar orçamento
             </h3>
-            <p className="mt-1 text-sm text-muted">
+            <p className="mt-1.5 text-base text-muted">
               Leva menos de um minuto para preencher.
             </p>
 
             <form
               onSubmit={handleSubmit(onSubmit)}
               noValidate
-              className="mt-6 space-y-5"
+              className="relative mt-8 space-y-5"
             >
               <div>
                 <label htmlFor="nome" className="field-label">
@@ -305,7 +307,7 @@ export default function ContactSection() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="btn-primary w-full"
+                className="btn-primary w-full !py-3.5 !text-base"
               >
                 {isSubmitting ? (
                   <>

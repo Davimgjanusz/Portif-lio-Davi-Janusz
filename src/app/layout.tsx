@@ -1,18 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Archivo } from "next/font/google";
+import Efeitos from "@/components/efeitos/Efeitos";
 import ToastProvider from "@/components/ToastProvider";
 import ThemeProvider from "@/providers/ThemeProvider";
 import "./globals.css";
 
-const inter = Inter({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
@@ -78,7 +74,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
-      <body className={`${inter.variable} ${jakarta.variable} font-sans`}>
+      <body className={`${archivo.variable} font-sans`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -86,6 +82,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           {children}
+          <Efeitos />
           <ToastProvider />
         </ThemeProvider>
       </body>

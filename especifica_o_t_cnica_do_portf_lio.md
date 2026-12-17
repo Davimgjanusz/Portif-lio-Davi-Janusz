@@ -105,12 +105,11 @@ O projeto deve ser construído seguindo rigorosamente esta stack:
        * Site Oficial: `https://www.apponobr.com/`
        * Código-fonte (GitHub): `https://github.com/Appono-br/Appono`
 
-  3. **PDVTec Organização *(Classificação: MODELO ADAPTÁVEL)***
+  3. **Gestão PDV *(Classificação: MODELO ADAPTÁVEL)***
      * **Badge:** `Modelo Adaptável` | `Sistema de Gestão / PDV`
      * **Resumo Comercial:** Modelo de sistema administrativo e operacional com controle de acesso (autenticação/login) e fluxos voltados para organização comercial, controle de operações e rotina de frente de caixa/gestão. Excelente base para pequenos comércios e prestadores de serviço que desejam sair das planilhas manuais.
      * **Links:**
-       * Live Demo (Vercel): `https://pdvtec-organizacao.vercel.app/login`
-       * Código-fonte (GitHub): `https://github.com/Davimgjanusz/pdvtec-organizacao`
+       * Demo: `/demos/gestao-pdv`
        * CTA Comercial: *"Quero um modelo assim"* (cita **Modelo Sistema PDV/Gestão**).
 
   4. **Segundo Cérebro *(Classificação: MODELO ADAPTÁVEL)***
@@ -223,6 +222,6 @@ create policy "Permitir insercao publica de leads"
 
 ## 7. Critérios de Aceite para Execução
 1. **Sem erros de build ou hidratação:** `next-themes` configurado corretamente com `suppressHydrationWarning` na tag `<html>` e `typed.js` destruindo a instância no `cleanup` do `useEffect`.
-2. **Distinção clara entre Modelos e Projetos:** Os projetos *Portal Macedo*, *PDVTec Organização* e *Segundo Cérebro* devem deixar explícito ao visitante que são **Modelos Adaptáveis** prontos para contratação e personalização.
+2. **Distinção clara entre Modelos e Projetos:** Os projetos *Portal Macedo*, *Gestão PDV* e *Segundo Cérebro* devem deixar explícito ao visitante que são **Modelos Adaptáveis** prontos para contratação e personalização.
 3. **Resiliência do Formulário:** Mesmo se as chaves do Supabase ainda não estiverem preenchidas no `.env.local`, o formulário não deve quebrar a aplicação — deve validar com Zod, mostrar feedback visual via Toast e permitir encaminhar os dados diretamente para o WhatsApp `(11) 94037-2011`.
 4. **Performance e SEO:** Metatags configuradas em português (`pt-BR`), imagens otimizadas com `next/image`, textos legíveis e contraste adequado tanto no modo claro quanto no modo escuro.

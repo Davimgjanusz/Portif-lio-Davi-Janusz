@@ -1,0 +1,6 @@
+Controle de Estoque Norte - anotações da visita
+
+- Contagem feita em planilha, uma vez por mês.
+- Perdas aparecem só no fechamento.
+- Pedido de compra feito por mensagem, sem histórico.
+- Prioridade: entrada por código de barras.
