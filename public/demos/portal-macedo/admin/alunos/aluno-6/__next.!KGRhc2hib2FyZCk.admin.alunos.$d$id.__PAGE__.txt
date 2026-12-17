@@ -1,0 +1,49 @@
+1:"$Sreact.fragment"
+2:"/demos/portal-macedo/_next/static/chunks/0bd_xa-7wceh9.js"
+3:"/demos/portal-macedo/_next/static/chunks/2uh9oypz16myq.js"
+4:"/demos/portal-macedo/_next/static/chunks/0jbhqv1_2_-g4.js"
+5:I[39756,["$2","$3","$4"],"default"]
+6:I[37457,["$2","$3","$4"],"default"]
+7:I[83461,["$2","$3","$4"],"default"]
+8:I[70319,["$2","$3","$4"],"ToastContainer"]
+c:"LoadingBoundaryProvider"
+d:I[39756,["$2","$3","$4"],"$c"]
+e:"$Sreact.suspense"
+f:"/demos/portal-macedo/_next/static/chunks/0de2azne64bna.js"
+10:I[14272,["$2","$3","$4","$f"],"default"]
+21:"ViewportBoundary"
+22:I[97367,["$2","$3","$4"],"$21"]
+23:"MetadataBoundary"
+24:I[97367,["$2","$3","$4"],"$23"]
+:HL["/demos/portal-macedo/_next/static/chunks/16l3rmszz7tv6.css","style"]
+:HL["/demos/portal-macedo/_next/static/chunks/1npvfpz2awv9k.css","style"]
+a:X
+17:X
+17:C
+1e:[["children",{"s":"__PAGE__","h":160,"d":{"r":"$L1f","p":"$@20","v":null,"s":"$a"}}]]
+1b:[["children",{"s":{"n":"id","t":"d","k":"aluno-6","s":[]},"h":131172,"d":{"r":"$L1c","p":"$@1d","v":"$17","s":"$a"},"c":"$Q1e"}]]
+18:[["children",{"s":"alunos","h":262248,"d":{"r":"$L19","p":"$@1a","v":"$17","s":"$a"},"c":"$Q1b"}]]
+14:[["children",{"s":"admin","h":262252,"d":{"r":"$L15","p":"$@16","v":"$17","s":"$a"},"c":"$Q18"}]]
+b:[["children",{"s":"(dashboard)","h":262252,"d":{"r":["$","$Ld",null,{"loading":[["$","div","l",{"role":"status","className":"flex items-center justify-center py-12 ","children":[["$","div",null,{"aria-hidden":"true","className":"w-8 h-8 border-[3px] rounded-full animate-spin motion-reduce:animate-none","style":{"borderColor":"var(--border)","borderTopColor":"var(--primary)"}}],["$","span",null,{"className":"sr-only","children":"Carregando página"}]]}],[],null],"children":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/demos/portal-macedo/_next/static/chunks/0de2azne64bna.js","async":true}]],["$","$e",null,{"fallback":["$","div",null,{"className":"flex items-center justify-center min-h-screen","children":["$","div",null,{"role":"status","className":"flex items-center justify-center py-12 ","children":[["$","div",null,{"aria-hidden":"true","className":"w-8 h-8 border-[3px] rounded-full animate-spin motion-reduce:animate-none","style":{"borderColor":"var(--border)","borderTopColor":"var(--primary)"}}],["$","span",null,{"className":"sr-only","children":"Carregando"}]]}]}],"children":["$","$L10",null,{"children":["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:1:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],"$L11","$L12"]}]}]],[]]}]}]}]]}]}],"p":"$@13","v":null,"s":"$a"},"c":"$Q14"}]]
+0:{"t":{"t":{"s":"","h":262232,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/demos/portal-macedo/_next/static/chunks/16l3rmszz7tv6.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/demos/portal-macedo/_next/static/chunks/1npvfpz2awv9k.css","precedence":"next"}],["$","script","script-0",{"src":"/demos/portal-macedo/_next/static/chunks/0bd_xa-7wceh9.js","async":true}],["$","script","script-1",{"src":"/demos/portal-macedo/_next/static/chunks/2uh9oypz16myq.js","async":true}],["$","script","script-2",{"src":"/demos/portal-macedo/_next/static/chunks/0jbhqv1_2_-g4.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"h69qWW_variable w_p2Lq_variable ci92qq_variable h-full antialiased","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})()"}}]}],["$","body",null,{"className":"min-h-full flex flex-col","children":[["$","a",null,{"href":"#conteudo","className":"sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:text-sm focus:font-semibold","style":{"background":"var(--primary)","color":"var(--primary-foreground)"},"children":"Pular para o conteúdo"}],["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}],["$","$L7",null,{}],["$","$L8",null,{"position":"top-right","autoClose":4000,"hideProgressBar":false,"closeOnClick":true,"pauseOnHover":true,"theme":"colored"}]]}]]}]]}],"p":"$@9","v":null,"s":"$a"},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L22",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L24",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Portal Macedo — Aulas Particulares de Matemática"}],["$","meta","1",{"name":"description","content":"Plataforma de gestão de aulas particulares de matemática com acompanhamento pedagógico individualizado."}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@25","v":null,"s":"$a"}},"u":"$@26","b":"unbteWN4xMqeTLmFoXXSm"}
+27:"/demos/portal-macedo/_next/static/chunks/1r4gm_83atk-v.js"
+28:"/demos/portal-macedo/_next/static/chunks/17evuqvsek5w7.js"
+29:I[50221,["$2","$3","$4","$f","$27","$28"],"default"]
+2a:I[97367,["$2","$3","$4"],"OutletBoundary"]
+11:["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:children:1:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}]
+12:["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:1:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:children:1:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]
+15:["$","$Ld",null,{"loading":[["$","div","l",{"role":"status","className":"flex items-center justify-center py-12 ","children":[["$","div",null,{"aria-hidden":"true","className":"w-8 h-8 border-[3px] rounded-full animate-spin motion-reduce:animate-none","style":{"borderColor":"var(--border)","borderTopColor":"var(--primary)"}}],["$","span",null,{"className":"sr-only","children":"Carregando painel"}]]}],[],null],"children":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}]}]
+19:["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}]
+1c:["$","$Ld",null,{"loading":[["$","div","l",{"role":"status","className":"flex items-center justify-center py-12 ","children":[["$","div",null,{"aria-hidden":"true","className":"w-8 h-8 border-[3px] rounded-full animate-spin motion-reduce:animate-none","style":{"borderColor":"var(--border)","borderTopColor":"var(--primary)"}}],["$","span",null,{"className":"sr-only","children":"Carregando ficha do aluno"}]]}],[],null],"children":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}]}]
+1f:["$","$1","c",{"children":[["$","$L29",null,{}],[["$","script","script-0",{"src":"/demos/portal-macedo/_next/static/chunks/1r4gm_83atk-v.js","async":true}],["$","script","script-1",{"src":"/demos/portal-macedo/_next/static/chunks/17evuqvsek5w7.js","async":true}]],["$","$L2a",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@2b"}]}]]}]
+a:300
+2b:null
+26:true
+a:C
+1d:"$undefined"
+1a:"$undefined"
+16:"$undefined"
+13:"$undefined"
+9:"$undefined"
+25:"$undefined"
+20:"$undefined"

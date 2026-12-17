@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import {
   ArrowUpRight,
   BadgeCheck,
@@ -8,6 +9,7 @@ import {
   Github,
   Layers,
   MessageCircle,
+  PlayCircle,
 } from "lucide-react";
 import {
   projectFilters,
@@ -110,8 +112,9 @@ export default function ProjectsShowcase() {
         {/* Cards */}
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
           {visibleProjects.map((project) => {
+            // O preview mostra o DEMO (dados fictícios, sem backend).
             const previewUrl =
-              project.sandbox?.url ?? project.previewUrl ?? project.liveUrl;
+              project.demoPath ?? project.previewUrl ?? project.liveUrl;
 
             return (
               <article
@@ -154,6 +157,13 @@ export default function ProjectsShowcase() {
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-2">
+                  {project.demoPath ? (
+                    <Link href={project.demoPath} className="btn-primary !py-2.5">
+                      <PlayCircle className="h-4 w-4" />
+                      Testar demo
+                    </Link>
+                  ) : null}
+
                   {project.liveUrl ? (
                     <a
                       href={project.liveUrl}
@@ -180,7 +190,7 @@ export default function ProjectsShowcase() {
                     <button
                       type="button"
                       onClick={() => handleModelCta(project.ctaSubject as string)}
-                      className="btn-primary !py-2.5"
+                      className="btn-secondary !py-2.5"
                     >
                       <MessageCircle className="h-4 w-4" />
                       {project.ctaLabel}

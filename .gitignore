@@ -32,3 +32,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# arquivos de projeto compactados (contem .env com credenciais reais)
+*.zip
+*.rar
+*.7z
+
+# codigo-fonte dos demos (inclui projeto privado); so a saida em public/demos e versionada
+/demos-src/

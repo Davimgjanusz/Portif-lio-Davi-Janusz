@@ -28,8 +28,8 @@ export default function Footer() {
               Davi Garcia Machado Janusz
             </p>
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              Tecnologia aplicada para automatizar rotinas e organizar processos de
-              quem toca o negócio.
+              Tecnologia aplicada à automação de rotinas e à organização de
+              processos operacionais.
             </p>
           </div>
 

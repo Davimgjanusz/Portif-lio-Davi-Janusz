@@ -2,17 +2,6 @@ import { buildWhatsAppLink } from "./socials";
 
 export type ProjectCategory = "modelo" | "producao";
 
-/**
- * Ambiente de demonstração isolado (base de dados própria, sem ligação com os
- * dados reais de clientes). Enquanto `sandbox` não estiver preenchido, o cartão
- * NÃO convida o visitante a manipular o sistema — apenas a visualizá-lo.
- */
-export type ProjectSandbox = {
-  url: string;
-  credentials?: { user: string; pass: string };
-  resetNote: string;
-};
-
 export type Project = {
   id: string;
   title: string;
@@ -27,7 +16,12 @@ export type Project = {
   previewUrl?: string;
   repoUrl: string;
   noDeployBadge?: string;
-  sandbox?: ProjectSandbox;
+  /**
+   * Rota do demo interativo hospedado no próprio portfólio.
+   * O demo roda só no navegador, com dados fictícios e sem backend algum:
+   * não existe conexão com o banco real, então não há dado de cliente em jogo.
+   */
+  demoPath?: string;
   ctaLabel?: string;
   ctaSubject?: string;
   ctaWhatsApp?: string;
@@ -50,6 +44,7 @@ export const projects: Project[] = [
     liveUrl: "https://portal-macedo.vercel.app/",
     liveLabel: "Visitar site",
     repoUrl: "https://github.com/Davimgjanusz/Portal-Macedo",
+    demoPath: "/demos/portal-macedo",
     ctaLabel: "Quero um modelo assim",
     ctaSubject: "Modelo Portal",
     ctaWhatsApp: ctaMessage("Modelo Portal"),
@@ -64,6 +59,7 @@ export const projects: Project[] = [
     liveUrl: "https://www.apponobr.com/",
     liveLabel: "Site oficial",
     repoUrl: "https://github.com/Appono-br/Appono",
+    demoPath: "/demos/appono",
   },
   {
     id: "pdvtec-organizacao",
@@ -76,6 +72,7 @@ export const projects: Project[] = [
     liveUrl: "https://pdvtec-organizacao.vercel.app/login",
     liveLabel: "Visitar sistema",
     repoUrl: "https://github.com/Davimgjanusz/pdvtec-organizacao",
+    demoPath: "/demos/pdvtec",
     ctaLabel: "Quero um modelo assim",
     ctaSubject: "Modelo Sistema PDV/Gestão",
     ctaWhatsApp: ctaMessage("Modelo Sistema PDV/Gestão"),
@@ -89,6 +86,7 @@ export const projects: Project[] = [
       "Painel centralizado para gestão de tarefas, anotações, metas e rotina diária. Transforma informações dispersas em um ambiente visual único — adaptável para uso pessoal ou para pequenos times.",
     tooltip: "Estrutura demonstrativa, adaptável à rotina do seu time.",
     repoUrl: "https://github.com/Davimgjanusz/dashboard-pessoal",
+    demoPath: "/demos/segundo-cerebro",
     noDeployBadge: "Código / Arquitetura disponível",
     ctaLabel: "Quero um modelo assim",
     ctaSubject: "Modelo Dashboard / Segundo Cérebro",

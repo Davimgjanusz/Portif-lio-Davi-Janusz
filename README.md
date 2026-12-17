@@ -96,38 +96,69 @@ Cada cartão mostra o site rodando dentro de um iframe:
 > por isso podem ser incorporados. Se algum passar a enviar esses cabeçalhos, o iframe
 > fica em branco — nesse caso troque a miniatura por um screenshot estático.
 
-## Ambientes de demonstração (sandbox)
+## Demos interativos
 
-O tipo `ProjectSandbox` em [projects.ts](src/data/projects.ts) já prevê um ambiente de
-testes isolado por projeto:
+Cada projeto tem um demo navegável hospedado no próprio portfólio:
 
-```ts
-sandbox: {
-  url: "https://pdvtec-demo.vercel.app/login",
-  credentials: { user: "demo@pdvtec.app", pass: "demo1234" },
-  resetNote: "Dados fictícios, restaurados todo dia às 4h.",
-}
-```
+| Rota | Sistema | O que dá para fazer |
+| --- | --- | --- |
+| `/demos/pdvtec` | PDVTec Organização | Dashboard, clientes, propostas, contratos, kanban de tarefas, relatórios |
+| `/demos/portal-macedo` | Portal Macedo | Painel do professor, alunos, agenda de aulas, materiais |
+| `/demos/segundo-cerebro` | Segundo Cérebro | Projetos, documentação por tipo, ferramentas |
+| `/demos/appono` | Appono | Fluxo de reserva em 3 etapas com pedido antecipado |
 
-Quando preenchido, o preview passa a apontar para o sandbox e o modal exibe uma faixa
-verde com as credenciais e a política de reset.
+### Identidade visual preservada
 
-**Nenhum projeto tem `sandbox` preenchido ainda.** Enquanto estiver vazio, o portfólio
-apenas *mostra* o sistema — não convida o visitante a manipulá-lo. Preencher esse campo
-exige, antes, criar o ambiente isolado (deploy separado + banco próprio) no repositório
-de cada projeto. Ver o roteiro na seção seguinte.
+Cada demo usa a paleta, a tipografia e a marca do sistema original, extraídas do
+`globals.css` de cada projeto. Os tokens ficam em [demos.css](src/app/demos/demos.css),
+escopados por classe para não conflitarem com o tema do portfólio:
 
-### Roteiro para criar um sandbox
+| Classe | Sistema | Identidade |
+| --- | --- | --- |
+| `.theme-pdvtec` | PDVTec | Azul `#0284C7`, fundo `#F1F5F9`, fonte Arial, claro/escuro |
+| `.theme-macedo` | Portal Macedo (site) | Hero azul-marinho `#0B1B3F→#1E3A8A`, acento âmbar `#F59E0B` |
+| `.theme-macedo-teacher` | Portal Macedo (painel) | Sidebar escura `#0F172A`, primário `#1E40AF` |
+| `.theme-cerebro` | Segundo Cérebro | Escuro permanente `#020617`, índigo `#6366F1` |
+| `.theme-appono` | Appono | Paleta gastronômica: café `#241713`, caramelo `#7F4325`, creme `#F7EAD6` |
 
-1. Criar um projeto Supabase novo, exclusivo para demonstração.
-2. Rodar o schema do sistema nesse banco e popular com dados fictícios (seed).
-3. Criar um segundo projeto na Vercel a partir do mesmo repositório, apontando as
-   variáveis de ambiente para o banco de demonstração.
-4. Agendar um Cron Job na Vercel que trunca e repopula as tabelas periodicamente.
-5. Preencher o campo `sandbox` aqui no portfólio.
+Os logos SVG originais do PDVTec e do Appono estão em `public/demos/`.
 
-O ponto crítico: o deploy de demonstração **nunca recebe as credenciais do banco real**.
-O isolamento vem de as chaves não existirem naquele ambiente, não de regras na aplicação.
+### Funcionalidades preservadas
+
+- **PDVTec** — tela de login (a entrada real do sistema), alternância de tema,
+  kanban com arrastar e soltar, exportação da carteira em CSV, busca de clientes.
+- **Portal Macedo** — site público com efeito de digitação, metodologia em três
+  etapas e calculadora de investimento com os valores reais (R$ 40/hora + R$ 13 de
+  transporte); painel do professor com baixa de pagamento clicável.
+- **Segundo Cérebro** — abas Documentação / Ferramentas / Produção, documentos
+  agrupados pelos tipos reais, e geração de especificação (texto pré-escrito: o demo
+  não chama a API do Gemini nem usa chave).
+- **Appono** — reserva em três etapas, carrinho de pedido antecipado e estimativa de
+  preparo calculada a partir do tempo de cada prato.
+
+### Por que são seguros
+
+Os demos **não têm back-end**. Rodam inteiramente no navegador, com estado React em
+memória e dados fictícios em `src/data/demos/`:
+
+- Não importam `@supabase/supabase-js` nem qualquer cliente de banco.
+- Não leem variável de ambiente alguma.
+- Não fazem requisição de rede.
+- Recarregar a página restaura o estado inicial; o botão "Reiniciar dados" faz o mesmo
+  sem recarregar.
+
+O isolamento não depende de uma flag nem de regra de RLS: **não existe conexão para
+vazar**. Por isso o cliente pode alterar o que quiser sem risco para os bancos de
+produção do Portal Macedo, do PDVTec, do Segundo Cérebro ou do Appono.
+
+Todos os nomes, CNPJs, valores e e-mails são inventados. Os e-mails usam o TLD
+reservado `.demo`, que não resolve, para garantir que nenhum endereço real seja citado.
+
+As telas foram reproduzidas a partir da estrutura das tabelas (`supabase/migrations/`)
+e dos componentes de cada projeto — a **estrutura** dos sistemas, nunca os dados.
+
+As rotas de demo levam `robots: { index: false }` para não competirem com a home no
+índice de busca.
 
 ## Seções
 

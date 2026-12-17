@@ -65,9 +65,10 @@ export default function Hero() {
           </p>
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-            Sou Davi Garcia, desenvolvedor focado em aplicações web e automação.
-            Projeto e publico sistemas que organizam processos, eliminam
-            planilhas manuais e devolvem tempo para quem toca o negócio.
+            Sou Davi Garcia, desenvolvedor de aplicações web e automação.
+            Projeto, publico e mantenho sistemas que organizam processos,
+            substituem planilhas manuais e devolvem horas de trabalho a quem
+            toca o negócio.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -127,7 +128,7 @@ export default function Hero() {
               Davi Garcia Machado Janusz
             </p>
             <p className="text-xs text-muted">
-              Técnico em Informática · Analista de Suporte
+              Técnico em Informática (FECAP) · Analista de Suporte
             </p>
           </div>
         </div>

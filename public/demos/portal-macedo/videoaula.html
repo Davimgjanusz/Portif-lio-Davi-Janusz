@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Videoaula de exemplo</title>
+<style>
+  html,body{margin:0;height:100%}
+  body{display:grid;place-content:center;gap:min(3vh,18px);background:linear-gradient(135deg,#0b1b3f,#1e3a8a);color:#fff;font-family:system-ui,"Segoe UI",sans-serif;text-align:center;padding:0 6vw;box-sizing:border-box}
+  h1{font-size:clamp(16px,3.4vw,28px);margin:0}
+  ol{list-style:none;margin:0;padding:0;display:grid;gap:min(2vh,12px);font-size:clamp(14px,3vw,24px);font-variant-numeric:tabular-nums}
+  li{opacity:0;transform:translateY(8px);transition:.6s}
+  li.on{opacity:1;transform:none}
+  li:last-child{color:#fbbf24;font-weight:700}
+  button{justify-self:center;border:1px solid #ffffff55;background:#ffffff1a;color:#fff;border-radius:99px;padding:8px 18px;font:inherit;font-size:14px;cursor:pointer}
+  small{opacity:.65}
+</style>
+</head>
+<body>
+<h1 id="t"></h1>
+<ol id="p"></ol>
+<button id="b" type="button">Reproduzir novamente</button>
+<small>Animação de exemplo no lugar do vídeo</small>
+<script>
+  const aulas = {
+    equacao: ['Equação do 2º grau', ['x² − 5x + 6 = 0', 'Δ = (−5)² − 4 · 1 · 6 = 1', 'x = (5 ± 1) ÷ 2', 'x = 2 ou x = 3']],
+    porcentagem: ['Porcentagem sem decoreba', ['15% de 240', '10% são 24', '5% são 12', '24 + 12 = 36']],
+    graficos: ['Lendo gráficos', ['1. Leia o título e as unidades', '2. Veja onde cada eixo começa', '3. Compare a variação, não só a altura', 'Só então leia as alternativas']]
+  };
+  const [titulo, passos] = aulas[new URLSearchParams(location.search).get('tema')] || aulas.equacao;
+  t.textContent = titulo;
+  passos.forEach((x) => { const li = document.createElement('li'); li.textContent = x; p.append(li); });
+  let timers = [];
+  function tocar() {
+    timers.forEach(clearTimeout);
+    [...p.children].forEach((li) => li.classList.remove('on'));
+    timers = [...p.children].map((li, i) => setTimeout(() => li.classList.add('on'), 500 + i * 1300));
+  }
+  b.onclick = tocar;
+  tocar();
+</script>
+</body>
+</html>

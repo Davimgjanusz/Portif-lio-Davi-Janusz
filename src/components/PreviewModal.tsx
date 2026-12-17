@@ -11,7 +11,7 @@ type PreviewModalProps = {
 
 export default function PreviewModal({ project, onClose }: PreviewModalProps) {
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
-  const url = project.sandbox?.url ?? project.liveUrl;
+  const url = project.demoPath ?? project.liveUrl;
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -79,26 +79,17 @@ export default function PreviewModal({ project, onClose }: PreviewModalProps) {
           </button>
         </div>
 
-        {/* Credenciais do ambiente de testes, quando houver */}
-        {project.sandbox ? (
+        {/* Aviso de ambiente de demonstração */}
+        {project.demoPath ? (
           <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 border-b border-emerald-500/20 bg-emerald-500/10 px-4 py-2 text-xs text-emerald-800 dark:text-emerald-300">
             <span className="inline-flex items-center gap-1.5 font-semibold">
               <Info className="h-3.5 w-3.5" />
-              Ambiente de testes
+              Demonstração interativa
             </span>
-            {project.sandbox.credentials ? (
-              <span>
-                Login:{" "}
-                <code className="font-mono font-semibold">
-                  {project.sandbox.credentials.user}
-                </code>{" "}
-                · Senha:{" "}
-                <code className="font-mono font-semibold">
-                  {project.sandbox.credentials.pass}
-                </code>
-              </span>
-            ) : null}
-            <span>{project.sandbox.resetNote}</span>
+            <span>
+              Dados fictícios, sem conexão com banco real. Pode mexer à vontade —
+              nada é salvo nem enviado.
+            </span>
           </div>
         ) : null}
 

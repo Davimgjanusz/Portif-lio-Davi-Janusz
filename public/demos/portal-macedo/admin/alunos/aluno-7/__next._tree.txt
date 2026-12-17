@@ -1,0 +1,11 @@
+:HL["/demos/portal-macedo/_next/static/chunks/16l3rmszz7tv6.css","style"]
+:HL["/demos/portal-macedo/_next/static/chunks/1npvfpz2awv9k.css","style"]
+:HL["/demos/portal-macedo/_next/static/media/07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/portal-macedo/_next/static/media/605ce01b664af129-s.p.0wgildi0cnwt9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/portal-macedo/_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+5:[["children",{"s":"__PAGE__","h":160}]]
+4:[["children",{"s":{"n":"id","t":"d","k":"aluno-7","s":[]},"h":131172,"c":"$Q5"}]]
+3:[["children",{"s":"alunos","h":262248,"c":"$Q4"}]]
+2:[["children",{"s":"admin","h":262252,"c":"$Q3"}]]
+1:[["children",{"s":"(dashboard)","h":262252,"c":"$Q2"}]]
+0:{"b":"unbteWN4xMqeTLmFoXXSm","t":{"t":{"s":"","h":262232,"c":"$Q1"}}}

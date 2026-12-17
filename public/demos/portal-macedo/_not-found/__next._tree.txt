@@ -1,0 +1,5 @@
+:HL["/demos/portal-macedo/_next/static/chunks/16l3rmszz7tv6.css","style"]
+:HL["/demos/portal-macedo/_next/static/chunks/1npvfpz2awv9k.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"unbteWN4xMqeTLmFoXXSm","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

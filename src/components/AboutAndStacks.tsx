@@ -37,11 +37,11 @@ export default function AboutAndStacks() {
             Davi Garcia Machado Janusz
           </h2>
           <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">
-            Técnico em Informática e Analista de Suporte, desenvolvo aplicações
-            web e automações para empresas e profissionais que precisam
-            estruturar seus processos. Atuo da modelagem à publicação: entendo a
-            rotina, desenho a solução e entrego o sistema funcionando,
-            documentado e pronto para evoluir.
+            Formado como Técnico em Informática pela FECAP e atuando como
+            Analista de Suporte, desenvolvo aplicações web e automações para
+            empresas e profissionais que precisam estruturar seus processos.
+            Atuo da modelagem à publicação: mapeio a rotina, desenho a solução e
+            entrego o sistema funcionando, documentado e pronto para evoluir.
           </p>
         </div>
 
@@ -73,7 +73,7 @@ export default function AboutAndStacks() {
           <div className="max-w-2xl">
             <p className="eyebrow">Competências</p>
             <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
-              Tecnologias que uso para entregar
+              Tecnologias que sustentam as entregas
             </h3>
           </div>
 

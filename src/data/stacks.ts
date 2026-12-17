@@ -58,21 +58,21 @@ export const differentials: Differential[] = [
     id: "escopo",
     title: "Escopo enxuto, entrega rápida",
     description:
-      "Soluções diretas ao ponto, sem complexidade que encareça o projeto ou atrase o retorno.",
+      "Escopo dimensionado ao problema real, sem camadas que encareçam o projeto ou adiem o retorno.",
     icon: "target",
   },
   {
     id: "suporte-engenharia",
     title: "Visão de suporte e engenharia",
     description:
-      "Vivência diária com o usuário final somada à modelagem e arquitetura de sistemas.",
+      "Atendimento diário ao usuário final somado à modelagem de dados e à arquitetura do sistema.",
     icon: "lifebuoy",
   },
   {
     id: "modelos",
-    title: "Modelos prontos para adaptar",
+    title: "Modelos validados em produção",
     description:
-      "Estruturas já validadas em produção que reduzem prazo e custo de desenvolvimento.",
+      "Estruturas já testadas em uso real, que encurtam prazo e reduzem o custo de desenvolvimento.",
     icon: "layers",
   },
 ];

@@ -1,0 +1,147 @@
+/*
+ * Temas autênticos dos sistemas demonstrados.
+ * Os valores vêm do globals.css de cada projeto real, para que o demo preserve
+ * a identidade visual original em vez de herdar a paleta do portfólio.
+ */
+
+/* ===== PDVTec Organização — azul técnico, sidebar clara ===== */
+.theme-pdvtec {
+  --background: #f1f5f9;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --primary: #0284c7;
+  --primary-foreground: #ffffff;
+  --secondary: #e2e8f0;
+  --muted: #e2e8f0;
+  --muted-foreground: #475569;
+  --accent-soft: #e0f2fe;
+  --accent-strong: #0369a1;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --destructive: #ef4444;
+  --border: #e2e8f0;
+  --sidebar: #ffffff;
+  --radius: 0.625rem;
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+}
+
+.theme-pdvtec[data-tema="escuro"] {
+  --background: #0b1120;
+  --foreground: #f8fafc;
+  --card: #151e32;
+  --primary: #38bdf8;
+  --primary-foreground: #0b1120;
+  --secondary: #1e293b;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent-soft: #1e293b;
+  --accent-strong: #38bdf8;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --destructive: #f87171;
+  --border: #1e293b;
+  --sidebar: #151e32;
+}
+
+/* ===== Portal Macedo — público: hero azul-marinho, acento âmbar ===== */
+.theme-macedo {
+  --background: #ffffff;
+  --foreground: #0b1220;
+  --card: #f8fafc;
+  --border: #e2e8f0;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --primary: #1d4ed8;
+  --primary-foreground: #ffffff;
+  --accent: #f59e0b;
+  --hero-from: #0b1b3f;
+  --hero-to: #1e3a8a;
+}
+
+/* Painel do professor: ardósia com sidebar escura */
+.theme-macedo-teacher {
+  --background: #f1f5f9;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --muted: #eef2f7;
+  --muted-foreground: #64748b;
+  --primary: #1e40af;
+  --primary-foreground: #ffffff;
+  --accent: #f59e0b;
+  --sidebar: #0f172a;
+  --sidebar-fg: #94a3b8;
+  --sidebar-strong: #ffffff;
+  --sidebar-hover: #1e293b;
+  --sidebar-active: #1e40af;
+}
+
+/* ===== Segundo Cérebro — escuro permanente, acento índigo ===== */
+.theme-cerebro {
+  --background: #020617;
+  --foreground: #e2e8f0;
+  --card: #0f172a;
+  --border: #1e293b;
+  --input-bg: #020617;
+  --input-border: #334155;
+  --muted-foreground: #94a3b8;
+  --primary: #6366f1;
+  --primary-hover: #818cf8;
+  --primary-foreground: #ffffff;
+  color-scheme: dark;
+}
+
+/* ===== Appono — paleta gastronômica marrom/caramelo ===== */
+.theme-appono {
+  --cafe-profundo: #241713;
+  --caramelo-torrado: #7f4325;
+  --caramelo-hover: #69390e;
+  --creme-leve: #f7ead6;
+  --creme-suave: #ffffff;
+  --chantilly: #f8f6f2;
+  --areia-quente: #bf7d3a;
+  --baunilha-dourada: #947553;
+  --mocha: #4f382e;
+  --dourado-mel: #b35f32;
+  --verde-sucesso: #4f7a3a;
+  --borda: rgb(148 117 83 / 35%);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.theme-appono[data-tema="escuro"] {
+  --cafe-profundo: #f5ebdd;
+  --caramelo-torrado: #eadcc8;
+  --caramelo-hover: #f5f1e8;
+  --creme-leve: #0b0b0b;
+  --creme-suave: #241713;
+  --chantilly: #1a1210;
+  --mocha: #c9b8a8;
+  --verde-sucesso: #9bc288;
+  --borda: rgb(184 153 128 / 28%);
+}
+
+/* Utilitários comuns aos demos, lendo as variáveis acima. */
+.demo-surface {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+.demo-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius, 0.75rem);
+}
+
+.demo-btn-primary {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: var(--radius, 0.625rem);
+}
+
+.demo-btn-primary:hover {
+  filter: brightness(0.93);
+}
+
+.demo-muted {
+  color: var(--muted-foreground);
+}

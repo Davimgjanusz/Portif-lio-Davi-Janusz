@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s | Davi Janusz",
   },
   description:
-    "Desenvolvo aplicações web sob medida, sistemas de gestão, dashboards e automações para pessoas e pequenos negócios que querem simplificar rotinas cansativas.",
+    "Desenvolvimento de aplicações web sob medida, sistemas de gestão, dashboards e automação de processos para empresas e profissionais que precisam estruturar suas rotinas.",
   keywords: [
     "desenvolvedor web",
     "sistemas sob medida",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     siteName: "Davi Garcia Machado Janusz",
     title: "Davi Garcia Machado Janusz | Sistemas Web, Dashboards e Automações",
     description:
-      "Transformo rotinas cansativas em soluções digitais simples e eficientes: sistemas web, painéis de gestão e automações.",
+      "Sistemas web, painéis de gestão e automação de processos — da modelagem à publicação.",
     images: [
       {
         url: "/images/foto-davi.jpeg",
