@@ -41,8 +41,6 @@ export const projects: Project[] = [
     summary:
       "Portal institucional para apresentação de serviços, centralização de informações e captação de contatos. Estrutura pronta para profissionais liberais, escritórios e empresas que precisam de presença digital em pouco tempo.",
     tooltip: "Estrutura demonstrativa, pronta para receber a sua identidade.",
-    liveUrl: "https://portal-macedo.vercel.app/",
-    liveLabel: "Visitar site",
     repoUrl: "https://github.com/Davimgjanusz/Portal-Macedo",
     demoPath: "/demos/portal-macedo",
     ctaLabel: "Quero um modelo assim",
@@ -56,10 +54,11 @@ export const projects: Project[] = [
     typeBadge: "Aplicação Web",
     summary:
       "Aplicação web completa publicada em domínio próprio, com foco em usabilidade e performance. Demonstra o ciclo inteiro: estruturar, publicar e manter uma solução real em produção.",
-    liveUrl: "https://www.apponobr.com/",
-    liveLabel: "Site oficial",
     repoUrl: "https://github.com/Appono-br/Appono",
     demoPath: "/demos/appono",
+    ctaLabel: "Quero um modelo assim",
+    ctaSubject: "Modelo Appono",
+    ctaWhatsApp: ctaMessage("Modelo Appono"),
   },
   {
     id: "gestao-pdv",
@@ -67,7 +66,7 @@ export const projects: Project[] = [
     category: "modelo",
     typeBadge: "Sistema de Gestão / PDV",
     summary:
-      "Sistema administrativo com controle de acesso e fluxos de frente de caixa, estoque e organização comercial. Base sólida para pequenos comércios que querem sair das planilhas manuais.",
+      "Sistema de gestão para quem atende frentes de caixa: clientes, propostas e contratos, Kanban de implantações, conciliação financeira e atualização remota dos PDVs das lojas, acompanhada terminal a terminal. Permissões por papel e auditoria de cada ação.",
     tooltip: "Estrutura demonstrativa, adaptável aos fluxos do seu comércio.",
     demoPath: "/demos/gestao-pdv",
     ctaLabel: "Quero um modelo assim",

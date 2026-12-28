@@ -242,7 +242,7 @@ export default function ProjectsShowcase() {
                         className="btn-contorno"
                       >
                         <ArrowUpRight className="h-4 w-4" />
-                        {project.liveLabel ?? "Visitar site"}
+                        {project.liveLabel ?? "Site oficial"}
                       </a>
                     ) : null}
 

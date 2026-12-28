@@ -162,3 +162,67 @@ select pg_temp.u(quem,'p'), acao, tab, pg_temp.u(reg,g), det::jsonb, now() - mak
   (1,'create','propostas',8,'pr','{"titulo":"Comanda digital para o balcão"}',20),(1,'update','contratos',3,'ct','{"campo":"data_fim"}',44),(2,'create','tarefas',6,'t','{"titulo":"Planejar virada do servidor"}',70)
 ) v(quem,acao,tab,reg,g,det,h);
 insert into storage.objects (bucket_id, name, owner, metadata) values ('gestao-pdv-documents','contratos/modelo-ficticio.pdf', pg_temp.u(1,'p'), '{"mimetype":"application/pdf"}');
+
+-- ---------- Módulos novos: base do helpdesk, terminais por loja, vitrine de PDVs e catálogo de versões ----------
+-- Base de organizações (o projeto original importa do helpdesk): uma por loja dos clientes fictícios, mais casos com CNPJ a corrigir.
+insert into organizacoes_helpdesk (id_helpdesk, nome, razao_social, equipe, cnpj_informado, cnpj_situacao, cnpj_raiz, status, importado_em)
+select 1000 + n, upper(c.nome_fantasia), upper(c.razao_social), equipe, c.cnpj, 'valido', left(c.cnpj, 8), st, now() - interval '3 days'
+from (values (1,'Suporte Sul','Ativa'),(2,'Suporte Sul','Ativa'),(3,'Suporte Sul','Ativa'),(4,'Suporte Interior','Ativa'),(5,'Suporte Norte','Ativa'),(6,'Suporte Norte','Ativa'),
+  (7,'Suporte Interior','Ativa'),(8,'Suporte Sul','Ativa'),(9,'Suporte Sul','Inativa'),(10,'Suporte Interior','Ativa'),(11,'Suporte Interior','Ativa'),(12,'Suporte Norte','Ativa')) v(n,equipe,st)
+join clientes c on c.id = pg_temp.u(v.n,'c');
+insert into organizacoes_helpdesk (id_helpdesk, nome, razao_social, equipe, cnpj_informado, cnpj_situacao, cnpj_raiz, status, importado_em) values
+  (1013, 'BELA AURORA DEPÓSITO', 'SUPERMERCADO BELA AURORA LTDA', 'Suporte Sul', left(pg_temp.cnpj('99901001', 4), 13) || '0', 'digito_invalido', '99901001', 'Ativa', now() - interval '3 days'),
+  (1014, 'CAMPO DOURADO QUIOSQUE', null, 'Suporte Interior', '999020020', 'incompleto', '99902002', 'Ativa', now() - interval '3 days'),
+  (1015, 'FEIRA LIVRE SÃO BENTO', null, 'Suporte Interior', null, 'vazio', null, 'Ativa', now() - interval '3 days');
+
+-- PDVs e selfs cadastrados por loja (IPs de rede interna fictícia)
+insert into terminais_organizacao (id_organizacao, tipo, ip, nome, ativo, criado_em)
+select org, tipo, ('10.' || (20 + org - 1000) || '.0.' || final)::inet, nome, ativo, now() - make_interval(days => 40 - final)
+from (values
+  (1001,'PDV',11,'Caixa 01',true),(1001,'PDV',12,'Caixa 02',true),(1001,'PDV',13,'Caixa 03',true),(1001,'PDV',14,'Caixa 04',true),(1001,'Self',31,'Self 01',true),(1001,'Self',32,'Self 02',false),
+  (1002,'PDV',11,'Caixa 01',true),(1002,'PDV',12,'Caixa 02',true),
+  (1005,'PDV',11,'Caixa 01',true),(1005,'PDV',12,'Caixa 02',true),(1005,'PDV',13,'Caixa 03',true),
+  (1008,'PDV',11,'Caixa 01',true)
+) v(org,tipo,final,nome,ativo);
+
+-- Lojas atendidas pelo gateway: o disparo atualiza os PDVs da organização vinculada, um a um.
+update lojas_jenkins set organizacao_id = 1002 where loja_id = 'bela-aurora-jardim-cx01';
+update lojas_jenkins set organizacao_id = 1008 where loja_id = 'tres-ipes-cx01';
+insert into lojas_jenkins (id, loja_id, nome_cliente, perfil_manifesto, onda, observacoes, cliente_id, janela_inicio, janela_fim, organizacao_id) values
+  (pg_temp.u(9,'l'), 'bela-aurora-centro-gateway', 'Bela Aurora Centro · Gateway da loja', 'config/padrao-supermercado.json', 'Onda 2', 'Gateway atualiza os 4 caixas e o self pela rede da loja.', pg_temp.u(1,'c'), '22:00', '05:00', 1001),
+  (pg_temp.u(10,'l'), 'ponte-alta-falha-gateway', 'Ponte Alta Atacarejo · Gateway', 'config/atacado.json', 'Onda 3', 'Caixa 02 com disco cheio: a simulação mostra a falha dele.', pg_temp.u(5,'c'), '23:00', '05:30', 1005);
+
+-- Execuções pelo gateway, com o retrato de cada PDV
+insert into execucoes_jenkins (id, loja_id, perfil_manifesto, escopo, queue_id, build_number, status, iniciada_em, finalizada_em, duracao_ms, log_trecho, disparada_por, simulada, codfon_versao, pdvs_alvo, pdvs_resultado)
+select pg_temp.u(n,'e'), l.loja_id, l.perfil_manifesto, esc, 500 + n, 1400 + n, st, t, t + make_interval(secs => seg), seg * 1000,
+  '[SIMULACAO] Finished: ' || case st when 'sucesso' then 'SUCCESS' else 'FAILURE' end, pg_temp.u(quem,'p'), true, cod,
+  alvo.lista, res.lista
+from (values (21,9,'completo','sucesso',2,96,2,null,-1),(22,10,'codfon','falha',1,61,3,'850',1),(23,9,'codfon','sucesso',0,74,3,'851',-1)) v(n,lo,esc,st,dias,seg,quem,cod,falhou)
+join lojas_jenkins l on l.id = pg_temp.u(lo,'l')
+cross join lateral (select now() - make_interval(days => dias, hours => 3, mins => n) t) tt
+cross join lateral (select jsonb_agg(jsonb_build_object('ip', host(x.ip), 'nome', x.nome, 'tipo', x.tipo) order by x.tipo, x.ip) lista
+  from terminais_organizacao x where x.id_organizacao = l.organizacao_id and x.ativo) alvo
+cross join lateral (select jsonb_agg(jsonb_build_object('ip', host(x.ip), 'nome', x.nome,
+    'resultado', case when x.k = falhou then 'falha' else 'sucesso' end,
+    'mensagem', case when x.k = falhou then 'não atualizado: disco cheio no PDV' else 'atualizado; inicie o PDV e valide a operacao' end,
+    'etapas', case when x.k = falhou then '{"conectar":"ok","enviar":"ok","executar":"falha","verificar":"pulada","limpar":"ok"}'::jsonb
+                   else '{"conectar":"ok","enviar":"ok","executar":"ok","verificar":"ok","limpar":"ok"}'::jsonb end) order by x.tipo, x.ip) lista
+  from (select *, row_number() over (order by tipo, ip) - 1 k from terminais_organizacao where id_organizacao = l.organizacao_id and ativo) x) res;
+insert into execucoes_jenkins (loja_id, perfil_manifesto, escopo, status, agendada_para, disparada_por, simulada, codfon_versao, pdvs_alvo)
+select l.loja_id, l.perfil_manifesto, 'codfon', 'agendada', date_trunc('day', now()) + make_interval(days => 2, hours => 26), pg_temp.u(2,'p'), true, '851',
+  (select jsonb_agg(jsonb_build_object('ip', host(x.ip), 'nome', x.nome, 'tipo', x.tipo) order by x.ip) from terminais_organizacao x where x.id_organizacao = 1002)
+from lojas_jenkins l where l.loja_id = 'bela-aurora-jardim-cx01';
+
+-- Catálogo de versões publicado pelo fabricante (o original sincroniza pelo FTP)
+insert into catalogo_codfon (versao, arquivo, ativo, primeira_vez_em, visto_em)
+select v, 'CODFON_' || v || '_CX.EXL', v >= 845, now() - make_interval(days => (851 - v) * 9 + 2), now() - case when v >= 845 then interval '6 hours' else make_interval(days => (845 - v) * 9) end
+from generate_series(837, 851) v;
+insert into catalogo_modulo_php (versao, familia, arquivo, ativo, primeira_vez_em, visto_em) values
+  ('2.14.190.161a.26120','8_1','moduloPHPPDV_2.14.190.161a.26120_php_8_1.zip',true, now() - interval '4 days', now() - interval '6 hours'),
+  ('2.14.190.161a.26120','5_6','moduloPHPPDV_2.14.190.161a.26120_php_5_6.zip',true, now() - interval '4 days', now() - interval '6 hours'),
+  ('2.14.188.160c.26098','8_1','moduloPHPPDV_2.14.188.160c.26098_php_8_1.zip',true, now() - interval '24 days', now() - interval '6 hours'),
+  ('2.14.184.159c.26086','8_1','moduloPHPPDV_2.14.184.159c.26086_php_8_1.zip',false, now() - interval '52 days', now() - interval '20 days');
+insert into catalogo_sincronizacoes (sincronizado_em, status, codfon_encontrados, php_encontrados, mensagem) values
+  (now() - interval '30 hours', 'ok', 7, 3, 'Codfon 851 e módulo PHP 2.14.190 novos.'),
+  (now() - interval '18 hours', 'falha', 0, 0, 'FTP do fabricante não respondeu em 30 s.'),
+  (now() - interval '6 hours', 'sem_alteracao', 7, 3, null);

@@ -3,4 +3,4 @@
 :HL["/demos/appono/_next/static/chunks/09ft986-fgn75.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"login","h":96,"c":"$Q2"}]]
-0:{"b":"RugLRx5ZNlQMrzzKc2yFW","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"L5h5c3i3nFhuuPTyHJWNu","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
