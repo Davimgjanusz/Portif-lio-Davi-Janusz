@@ -30,6 +30,7 @@ export default function Efeitos() {
     }
 
     const aoMover = (evento: PointerEvent) => {
+      if (evento.pointerType !== "mouse") return;
       const alvo = (evento.target as Element | null)?.closest?.<HTMLElement>("[data-luz]");
       if (!alvo) return;
       const caixa = alvo.getBoundingClientRect();

@@ -184,8 +184,11 @@
     transition: opacity 0.3s;
   }
 
-  [data-luz]:hover::before {
-    opacity: 1;
+  /* Só com mouse: no toque o :hover fica preso no cartão depois de rolar. */
+  @media (hover: hover) and (pointer: fine) {
+    [data-luz]:hover::before {
+      opacity: 1;
+    }
   }
 
   /* ---------- Linhas de competências ---------- */
