@@ -179,9 +179,17 @@ export default function ContactSection() {
                       href={social.href}
                       target={isEmail ? undefined : "_blank"}
                       rel={isEmail ? undefined : "noopener noreferrer"}
-                      className="group-hover:text-accent-text block font-display text-[0.95rem] font-bold tracking-tight text-slate-900 transition-colors [overflow-wrap:anywhere] after:absolute after:inset-0 sm:text-xl dark:text-slate-50"
+                      className="group-hover:text-accent-text block font-display text-[0.95rem] font-bold tracking-tight text-slate-900 transition-colors [overflow-wrap:anywhere] after:absolute after:inset-0 sm:text-xl lg:text-lg xl:text-xl dark:text-slate-50"
                     >
-                      {social.handle}
+                      {/* Se faltar espaço, o e-mail quebra antes do @, nunca no meio do domínio. */}
+                      {isEmail && social.handle.includes("@") ? (
+                        <>
+                          {social.handle.split("@")[0]}
+                          <wbr />@{social.handle.split("@")[1]}
+                        </>
+                      ) : (
+                        social.handle
+                      )}
                     </a>
                     <p className="mt-0.5 text-sm text-muted">
                       {social.description}

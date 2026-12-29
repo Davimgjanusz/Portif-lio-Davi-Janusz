@@ -62,9 +62,6 @@ export default function Footer() {
           <p className="text-sm text-muted">
             © {year} Davi Garcia Machado Janusz. Todos os direitos reservados.
           </p>
-          <p className="text-sm text-muted">
-            Feito com Next.js, React e Tailwind CSS.
-          </p>
         </div>
       </div>
     </footer>

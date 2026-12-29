@@ -160,9 +160,9 @@ export default function Hero() {
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="flex flex-col gap-x-5 gap-y-1 px-3 py-6 first:pl-0 last:pr-0 sm:px-8 sm:py-7 lg:flex-row lg:items-center"
+              className="flex flex-col gap-x-5 gap-y-1 px-3 py-6 first:pl-0 last:pr-0 sm:px-8 sm:py-7 xl:flex-row xl:items-center"
             >
-              <dt className="text-accent-text font-display text-3xl font-bold tracking-tight sm:text-5xl lg:shrink-0">
+              <dt className="text-accent-text font-display text-[1.6rem] font-bold tracking-tight min-[360px]:text-3xl sm:text-5xl xl:shrink-0">
                 <Contador valor={stat.value} />
               </dt>
               <dd className="max-w-[11rem] text-xs leading-snug text-muted sm:text-base">

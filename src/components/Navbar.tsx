@@ -80,7 +80,7 @@ export default function Navbar() {
         <a
           href="#inicio"
           aria-label="Davi Janusz — início"
-          className="hover:text-accent-text font-display text-lg font-bold tracking-tight text-slate-900 transition-colors dark:text-slate-50"
+          className="hover:text-accent-text -my-2 py-2 font-display text-lg font-bold tracking-tight text-slate-900 transition-colors dark:text-slate-50"
         >
           Davi Janusz
           <span className="text-accent-text">.</span>

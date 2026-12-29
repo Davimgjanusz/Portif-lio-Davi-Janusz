@@ -225,7 +225,8 @@ export default function ProjectsShowcase() {
                     </p>
                   ) : null}
 
-                  <div className="mt-7 flex flex-wrap items-center gap-2">
+                  {/* No celular os botões empilham com a mesma largura. */}
+                  <div className="mt-7 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
                     {/* Link comum: o demo é um site estático à parte, fora do roteador. */}
                     {project.demoPath ? (
                       <a href={project.demoPath} className="btn-claro">

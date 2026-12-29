@@ -69,7 +69,7 @@ export default function TelasDoProjeto({ nome, title, onExpand }: TelasDoProjeto
               aria-label={`Testar aqui mesmo: abrir ${title} nesta página`}
               className="group/abrir absolute inset-0 flex items-end justify-start p-3 focus-visible:outline-none sm:p-4"
             >
-              <span className="btn-base group-hover/abrir:bg-accent bg-slate-950 px-3.5 py-2.5 text-white shadow-lg shadow-black/30 ring-white group-focus-visible/abrir:ring-2">
+              <span className="btn-base group-hover/abrir:bg-accent bg-slate-950 px-3 py-2 !text-xs text-white sm:px-3.5 sm:py-2.5 sm:!text-sm shadow-lg shadow-black/30 ring-white group-focus-visible/abrir:ring-2">
                 <Maximize2 className="h-4 w-4" />
                 Testar aqui mesmo
               </span>
@@ -102,7 +102,7 @@ export default function TelasDoProjeto({ nome, title, onExpand }: TelasDoProjeto
             aria-label={`Ver tela ${numero} de ${title}`}
             aria-current={i === atual ? "true" : undefined}
             data-parado={!correndo}
-            className="group/tela flex h-6 flex-1 items-center focus-visible:outline-none"
+            className="group/tela -my-2 flex h-10 flex-1 items-center focus-visible:outline-none"
             style={{ "--duracao": `${DURACAO}ms` } as React.CSSProperties}
           >
             <span className="relative block h-1 w-full overflow-hidden rounded-full bg-white/30 ring-white transition-colors group-hover/tela:bg-white/50 group-focus-visible/tela:ring-2">

@@ -1,3 +1,3 @@
 :HL["/demos/gestao-pdv/_next/static/chunks/3h3u1jk-l6kv7.css","style"]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"LfdlXDRZyb31H6c_tSg0l","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"a2S0PGYp4Hia8gpr22dLn","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

@@ -1,5 +1,5 @@
 2:"$Sreact.fragment"
-3:"/demos/gestao-pdv/_next/static/chunks/1w_fltyfbru-o.js"
+3:"/demos/gestao-pdv/_next/static/chunks/3_pod0jpyk7qr.js"
 4:"/demos/gestao-pdv/_next/static/chunks/3-un_nsc0macx.js"
 5:"/demos/gestao-pdv/_next/static/chunks/0ohsn6t-pedl2.js"
 6:"/demos/gestao-pdv/_next/static/chunks/06hx2zwikdmeb.js"
@@ -8,7 +8,7 @@
 9:I[37457,["$3","$4","$5","$6","$7"],"default"]
 e:I[47257,["$3","$4","$5","$6","$7"],"ClientPageRoot"]
 f:"/demos/gestao-pdv/_next/static/chunks/2s1xdqbv9dxm7.js"
-10:"/demos/gestao-pdv/_next/static/chunks/0w9at25y4_1o0.js"
+10:"/demos/gestao-pdv/_next/static/chunks/2891iuazaygy1.js"
 11:"/demos/gestao-pdv/_next/static/chunks/23b9vmvjnjkgo.js"
 12:I[1703,["$3","$4","$5","$6","$7","$f","$10","$11"],"default"]
 15:I[97367,["$3","$4","$5","$6","$7"],"OutletBoundary"]
@@ -21,9 +21,9 @@ f:"/demos/gestao-pdv/_next/static/chunks/2s1xdqbv9dxm7.js"
 b:X
 b:C
 c:X
-d:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","$Le",null,{"Component":"$12","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@13","$@14"]}}],[["$","script","script-0",{"src":"/demos/gestao-pdv/_next/static/chunks/2s1xdqbv9dxm7.js","async":true}],["$","script","script-1",{"src":"/demos/gestao-pdv/_next/static/chunks/0w9at25y4_1o0.js","async":true}],["$","script","script-2",{"src":"/demos/gestao-pdv/_next/static/chunks/23b9vmvjnjkgo.js","async":true}]],["$","$L15",null,{"children":["$","$16",null,{"name":"Next.MetadataOutlet","children":"$@17"}]}]]}],"p":"$@18","v":null,"s":"$c"}}]]
+d:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","$Le",null,{"Component":"$12","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@13","$@14"]}}],[["$","script","script-0",{"src":"/demos/gestao-pdv/_next/static/chunks/2s1xdqbv9dxm7.js","async":true}],["$","script","script-1",{"src":"/demos/gestao-pdv/_next/static/chunks/2891iuazaygy1.js","async":true}],["$","script","script-2",{"src":"/demos/gestao-pdv/_next/static/chunks/23b9vmvjnjkgo.js","async":true}]],["$","$L15",null,{"children":["$","$16",null,{"name":"Next.MetadataOutlet","children":"$@17"}]}]]}],"p":"$@18","v":null,"s":"$c"}}]]
 1:[["children",{"s":"login","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@a","v":"$b","s":"$c"},"c":"$Qd"}]]
-0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Gestão PDV"}],["$","meta","1",{"name":"description","content":"Sistema interno Gestão PDV de gestão comercial"}],["$","meta","2",{"name":"application-name","content":"Gestão PDV"}],["$","link","3",{"rel":"icon","href":"/demos/gestao-pdv/icon.svg?icon.3z036e9863_2g.svg","sizes":"any","type":"image/svg+xml"}],["$","link","4",{"rel":"apple-touch-icon","href":"/demos/gestao-pdv/apple-icon.png?apple-icon.04v_99hh0hsun.png","sizes":"180x180","type":"image/png"}],["$","$L1d","5",{}]]}]}],null]}],null]}],"p":"$@1e","v":null,"s":"$c"}},"a":"$@1f","u":"$@20","b":"LfdlXDRZyb31H6c_tSg0l"}
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Gestão PDV"}],["$","meta","1",{"name":"description","content":"Sistema interno Gestão PDV de gestão comercial"}],["$","meta","2",{"name":"application-name","content":"Gestão PDV"}],["$","link","3",{"rel":"icon","href":"/demos/gestao-pdv/icon.svg?icon.3z036e9863_2g.svg","sizes":"any","type":"image/svg+xml"}],["$","link","4",{"rel":"apple-touch-icon","href":"/demos/gestao-pdv/apple-icon.png?apple-icon.04v_99hh0hsun.png","sizes":"180x180","type":"image/png"}],["$","$L1d","5",{}]]}]}],null]}],null]}],"p":"$@1e","v":null,"s":"$c"}},"a":"$@1f","u":"$@20","b":"a2S0PGYp4Hia8gpr22dLn"}
 13:{}
 14:"$d:0:1:d:r:props:children:0:props:serverProvidedParams:params"
 17:null

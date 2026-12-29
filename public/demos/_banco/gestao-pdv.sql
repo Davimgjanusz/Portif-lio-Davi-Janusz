@@ -120,13 +120,13 @@ from (values
 
 insert into scripts_atualizacao (id, chave, nome, descricao) values
   (pg_temp.u(1,'s'),'atualizar-pdv','Atualizar PDV completo','Para os serviços, aplica o pacote do manifesto, valida e reinicia o terminal.'),
-  (pg_temp.u(2,'s'),'atualizar-bibliotecas','Atualizar só bibliotecas','Troca as bibliotecas compartilhadas sem mexer no módulo de venda.');
+  (pg_temp.u(2,'s'),'atualizar-componentes','Atualizar só componentes','Troca os componentes compartilhados sem mexer no módulo de venda.');
 insert into scripts_atualizacao_versoes (id, script_id, versao, conteudo, tamanho_bytes, hash, nome_arquivo, ativa, importada_por, importada_em)
 select pg_temp.u(n,'sv'), pg_temp.u(s,'s'), v, txt, octet_length(txt), encode(sha256(convert_to(txt,'UTF8')),'hex'), arq, ativa, pg_temp.u(2,'p'), now() - make_interval(days => dias)
 from (values
   (1,1,1,E'#!/bin/sh\nset -e\nMANIFESTO="$1"\necho "Lendo $MANIFESTO"\nservice pdv stop\ncp -r /opt/pacotes/atual/. /opt/pdv/\nservice pdv start\n','atualizar-pdv.sh',false,60),
   (2,1,2,E'#!/bin/sh\nset -e\nMANIFESTO="$1"\necho "Lendo $MANIFESTO"\ngrep -q "<OPERADOR>0<" /opt/pdv/INFOPDV.XML || { echo "Caixa em uso"; exit 20; }\nservice pdv stop\ncp -r /opt/pdv /opt/copias/pdv-$(date +%F)\ncp -r /opt/pacotes/atual/. /opt/pdv/\nsha256sum -c /opt/pacotes/atual/SOMAS\nservice pdv start\n','atualizar-pdv.sh',true,18),
-  (3,2,1,E'#!/bin/sh\nset -e\necho "Atualizando bibliotecas"\ncp /opt/pacotes/libs/*.so /opt/pdv/lib/\nldconfig\n','atualizar-bibliotecas.sh',true,32)
+  (3,2,1,E'#!/bin/sh\nset -e\necho "Atualizando componentes"\ncp -r /opt/pacotes/componentes/. /opt/pdv/componentes/\n','atualizar-componentes.sh',true,32)
 ) x(n,s,v,txt,arq,ativa,dias);
 
 insert into execucoes_jenkins (id, loja_id, perfil_manifesto, escopo, queue_id, build_number, status, iniciada_em, finalizada_em, duracao_ms, log_trecho, disparada_por, simulada, script_versao_id, script_rotulo, script_hash_esperado, script_hash_executado)
@@ -134,9 +134,9 @@ select pg_temp.u(n,'e'), l.loja_id, l.perfil_manifesto, esc, 400 + n, 1300 + n, 
   '[SIMULACAO] ' || case st when 'sucesso' then 'Finished: SUCCESS' when 'falha' then E'Falha ao validar integridade dos arquivos\n[SIMULACAO] Finished: FAILURE' when 'pulada_operador' then E'ATUALIZACAO BLOQUEADA: OPERADOR diferente de 0. Caixa em uso.\n[SIMULACAO] Finished: ABORTED (operador ativo)' else 'Finished: ABORTED' end,
   pg_temp.u(quem,'p'), true, sv.id, case when sv.id is null then null else s.nome || ' v' || sv.versao end, sv.hash, case when st = 'sucesso' then sv.hash end
 from (values
-  (1,1,'completo','sucesso',6,24,2,2),(2,2,'completo','sucesso',6,25,2,2),(3,3,'codfon','sucesso',5,22,3,null),(4,4,'bibliotecas','sucesso',4,31,3,3),
+  (1,1,'completo','sucesso',6,24,2,2),(2,2,'completo','sucesso',6,25,2,2),(3,3,'nucleo','sucesso',5,22,3,null),(4,4,'componentes','sucesso',4,31,3,3),
   (5,5,'completo','falha',3,18,4,2),(6,5,'completo','sucesso',2,27,4,2),(7,7,'completo','pulada_operador',2,10,3,2),(8,6,'completo','sucesso',1,26,4,2),
-  (9,8,'modulo_phppdv','sucesso',1,23,3,null),(10,1,'bibliotecas','sucesso',0,24,2,3)
+  (9,8,'modulo_web','sucesso',1,23,3,null),(10,1,'componentes','sucesso',0,24,2,3)
 ) v(n,lo,esc,st,dias,seg,quem,vs)
 join lojas_jenkins l on l.id = pg_temp.u(lo,'l') left join scripts_atualizacao_versoes sv on sv.id = pg_temp.u(vs,'sv') left join scripts_atualizacao s on s.id = sv.script_id
 cross join lateral (select now() - make_interval(days => dias, hours => 2, mins => n * 11) t) tt;
@@ -193,11 +193,11 @@ insert into lojas_jenkins (id, loja_id, nome_cliente, perfil_manifesto, onda, ob
   (pg_temp.u(10,'l'), 'ponte-alta-falha-gateway', 'Ponte Alta Atacarejo · Gateway', 'config/atacado.json', 'Onda 3', 'Caixa 02 com disco cheio: a simulação mostra a falha dele.', pg_temp.u(5,'c'), '23:00', '05:30', 1005);
 
 -- Execuções pelo gateway, com o retrato de cada PDV
-insert into execucoes_jenkins (id, loja_id, perfil_manifesto, escopo, queue_id, build_number, status, iniciada_em, finalizada_em, duracao_ms, log_trecho, disparada_por, simulada, codfon_versao, pdvs_alvo, pdvs_resultado)
+insert into execucoes_jenkins (id, loja_id, perfil_manifesto, escopo, queue_id, build_number, status, iniciada_em, finalizada_em, duracao_ms, log_trecho, disparada_por, simulada, nucleo_versao, pdvs_alvo, pdvs_resultado)
 select pg_temp.u(n,'e'), l.loja_id, l.perfil_manifesto, esc, 500 + n, 1400 + n, st, t, t + make_interval(secs => seg), seg * 1000,
   '[SIMULACAO] Finished: ' || case st when 'sucesso' then 'SUCCESS' else 'FAILURE' end, pg_temp.u(quem,'p'), true, cod,
   alvo.lista, res.lista
-from (values (21,9,'completo','sucesso',2,96,2,null,-1),(22,10,'codfon','falha',1,61,3,'850',1),(23,9,'codfon','sucesso',0,74,3,'851',-1)) v(n,lo,esc,st,dias,seg,quem,cod,falhou)
+from (values (21,9,'completo','sucesso',2,96,2,null,-1),(22,10,'nucleo','falha',1,61,3,'850',1),(23,9,'nucleo','sucesso',0,74,3,'851',-1)) v(n,lo,esc,st,dias,seg,quem,cod,falhou)
 join lojas_jenkins l on l.id = pg_temp.u(lo,'l')
 cross join lateral (select now() - make_interval(days => dias, hours => 3, mins => n) t) tt
 cross join lateral (select jsonb_agg(jsonb_build_object('ip', host(x.ip), 'nome', x.nome, 'tipo', x.tipo) order by x.tipo, x.ip) lista
@@ -208,21 +208,21 @@ cross join lateral (select jsonb_agg(jsonb_build_object('ip', host(x.ip), 'nome'
     'etapas', case when x.k = falhou then '{"conectar":"ok","enviar":"ok","executar":"falha","verificar":"pulada","limpar":"ok"}'::jsonb
                    else '{"conectar":"ok","enviar":"ok","executar":"ok","verificar":"ok","limpar":"ok"}'::jsonb end) order by x.tipo, x.ip) lista
   from (select *, row_number() over (order by tipo, ip) - 1 k from terminais_organizacao where id_organizacao = l.organizacao_id and ativo) x) res;
-insert into execucoes_jenkins (loja_id, perfil_manifesto, escopo, status, agendada_para, disparada_por, simulada, codfon_versao, pdvs_alvo)
-select l.loja_id, l.perfil_manifesto, 'codfon', 'agendada', date_trunc('day', now()) + make_interval(days => 2, hours => 26), pg_temp.u(2,'p'), true, '851',
+insert into execucoes_jenkins (loja_id, perfil_manifesto, escopo, status, agendada_para, disparada_por, simulada, nucleo_versao, pdvs_alvo)
+select l.loja_id, l.perfil_manifesto, 'nucleo', 'agendada', date_trunc('day', now()) + make_interval(days => 2, hours => 26), pg_temp.u(2,'p'), true, '851',
   (select jsonb_agg(jsonb_build_object('ip', host(x.ip), 'nome', x.nome, 'tipo', x.tipo) order by x.ip) from terminais_organizacao x where x.id_organizacao = 1002)
 from lojas_jenkins l where l.loja_id = 'bela-aurora-jardim-cx01';
 
 -- Catálogo de versões publicado pelo fabricante (o original sincroniza pelo FTP)
-insert into catalogo_codfon (versao, arquivo, ativo, primeira_vez_em, visto_em)
-select v, 'CODFON_' || v || '_CX.EXL', v >= 845, now() - make_interval(days => (851 - v) * 9 + 2), now() - case when v >= 845 then interval '6 hours' else make_interval(days => (845 - v) * 9) end
+insert into catalogo_nucleo (versao, arquivo, ativo, primeira_vez_em, visto_em)
+select v, 'NUCLEO_PDV_' || v || '.pkg', v >= 845, now() - make_interval(days => (851 - v) * 9 + 2), now() - case when v >= 845 then interval '6 hours' else make_interval(days => (845 - v) * 9) end
 from generate_series(837, 851) v;
-insert into catalogo_modulo_php (versao, familia, arquivo, ativo, primeira_vez_em, visto_em) values
-  ('2.14.190.161a.26120','8_1','moduloPHPPDV_2.14.190.161a.26120_php_8_1.zip',true, now() - interval '4 days', now() - interval '6 hours'),
-  ('2.14.190.161a.26120','5_6','moduloPHPPDV_2.14.190.161a.26120_php_5_6.zip',true, now() - interval '4 days', now() - interval '6 hours'),
-  ('2.14.188.160c.26098','8_1','moduloPHPPDV_2.14.188.160c.26098_php_8_1.zip',true, now() - interval '24 days', now() - interval '6 hours'),
-  ('2.14.184.159c.26086','8_1','moduloPHPPDV_2.14.184.159c.26086_php_8_1.zip',false, now() - interval '52 days', now() - interval '20 days');
-insert into catalogo_sincronizacoes (sincronizado_em, status, codfon_encontrados, php_encontrados, mensagem) values
-  (now() - interval '30 hours', 'ok', 7, 3, 'Codfon 851 e módulo PHP 2.14.190 novos.'),
+insert into catalogo_modulo_web (versao, familia, arquivo, ativo, primeira_vez_em, visto_em) values
+  ('2.14.190.161a.26120','x64','modulo-web_2.14.190.161a.26120_x64.zip',true, now() - interval '4 days', now() - interval '6 hours'),
+  ('2.14.190.161a.26120','x86','modulo-web_2.14.190.161a.26120_x86.zip',true, now() - interval '4 days', now() - interval '6 hours'),
+  ('2.14.188.160c.26098','x64','modulo-web_2.14.188.160c.26098_x64.zip',true, now() - interval '24 days', now() - interval '6 hours'),
+  ('2.14.184.159c.26086','x64','modulo-web_2.14.184.159c.26086_x64.zip',false, now() - interval '52 days', now() - interval '20 days');
+insert into catalogo_sincronizacoes (sincronizado_em, status, nucleo_encontrados, web_encontrados, mensagem) values
+  (now() - interval '30 hours', 'ok', 7, 3, 'Núcleo PDV 851 e módulo web 2.14.190 novos.'),
   (now() - interval '18 hours', 'falha', 0, 0, 'FTP do fabricante não respondeu em 30 s.'),
   (now() - interval '6 hours', 'sem_alteracao', 7, 3, null);
