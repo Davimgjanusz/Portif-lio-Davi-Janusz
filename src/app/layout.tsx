@@ -63,10 +63,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F8FAFC" },
-    { media: "(prefers-color-scheme: dark)", color: "#090D16" },
-  ],
+  // O site abre no modo claro; a barra do navegador acompanha.
+  themeColor: "#F8FAFC",
 };
 
 export default function RootLayout({
@@ -77,8 +75,8 @@ export default function RootLayout({
       <body className={`${archivo.variable} font-sans`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="light"
+          enableSystem={false}
           disableTransitionOnChange
         >
           {children}
