@@ -7,7 +7,6 @@ import { ArrowRight, Code2, MessageCircle } from "lucide-react";
 import { WHATSAPP_LINK } from "@/data/socials";
 import CampoDeTracos from "./efeitos/CampoDeTracos";
 import Contador from "./efeitos/Contador";
-import Inclinar from "./efeitos/Inclinar";
 
 const typedStrings = [
   "Sistemas web sob medida",
@@ -130,8 +129,11 @@ export default function Hero() {
         </div>
 
         {/* Foto de destaque */}
-        <Inclinar className="surgir mx-auto w-full max-w-[21rem] lg:mr-4 lg:max-w-[23rem]">
-          <div aria-hidden="true" className="inclinar-fundo" />
+        <div className="surgir relative mx-auto w-full max-w-[21rem] lg:mr-4 lg:max-w-[23rem]">
+          <div
+            aria-hidden="true"
+            className="bg-accent absolute inset-0 translate-x-[1.1rem] translate-y-[1.1rem] rounded-[1.25rem]"
+          />
           <div className="relative overflow-hidden rounded-[1.25rem] bg-slate-200 dark:bg-slate-800">
             <Image
               src="/images/foto-davi.jpeg"
@@ -143,7 +145,7 @@ export default function Hero() {
               className="aspect-[4/5] w-full object-cover object-top"
             />
           </div>
-          <div className="inclinar-frente absolute -bottom-6 -left-3 max-w-[calc(100%+0.75rem)] rounded-xl bg-slate-900 px-4 py-3 text-white shadow-xl shadow-slate-950/20 sm:-left-8 dark:bg-slate-50 dark:text-slate-900">
+          <div className="absolute -bottom-6 -left-3 max-w-[calc(100%+0.75rem)] rounded-xl bg-slate-900 px-4 py-3 text-white shadow-xl shadow-slate-950/20 sm:-left-8 dark:bg-slate-50 dark:text-slate-900">
             <p className="font-display text-sm font-semibold sm:text-base">
               Davi Garcia Machado Janusz
             </p>
@@ -151,7 +153,7 @@ export default function Hero() {
               Técnico em Informática (FECAP) · Analista de Suporte
             </p>
           </div>
-        </Inclinar>
+        </div>
       </div>
 
       {/* Prova rápida */}

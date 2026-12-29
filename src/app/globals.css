@@ -133,28 +133,6 @@
     animation-delay: var(--espera, 0ms);
   }
 
-  .inclinar {
-    --ix: 0;
-    --iy: 0;
-    position: relative;
-    transform-style: preserve-3d;
-    transform: rotateY(calc(var(--ix) * 9deg)) rotateX(calc(var(--iy) * -9deg));
-    transition: transform 0.35s ease-out;
-  }
-
-  .inclinar-fundo {
-    position: absolute;
-    inset: 0;
-    border-radius: 1.25rem;
-    background: rgb(var(--accent));
-    transform: translate3d(calc(1.1rem + var(--ix) * -22px), calc(1.1rem + var(--iy) * -22px), -40px);
-    transition: transform 0.35s ease-out;
-  }
-
-  .inclinar-frente {
-    transform: translateZ(46px);
-  }
-
   /* ---------- Entrada dos blocos ---------- */
   [data-revelar][data-estado] {
     transition:
@@ -377,11 +355,7 @@
     transition-delay: 0ms !important;
   }
 
-  .inclinar,
-  .inclinar-fundo,
   .cartao-projeto {
-    --ix: 0 !important;
-    --iy: 0 !important;
     --p: 0 !important;
   }
 }
