@@ -44,7 +44,7 @@ export default function ThemeToggle() {
     return (
       <span
         aria-hidden="true"
-        className="h-11 w-11 rounded-[10px] border border-slate-300 dark:border-slate-700"
+        className="h-11 w-11 rounded-full border border-slate-300 dark:border-slate-700"
       />
     );
   }

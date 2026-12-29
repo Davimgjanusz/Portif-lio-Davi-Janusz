@@ -11,10 +11,10 @@ import {
   Linkedin,
   Loader2,
   Mail,
-  MessageCircle,
   Send,
 } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import type { ComponentType } from "react";
+import WhatsAppIcon from "@/components/icones/WhatsAppIcon";
 import {
   buildWhatsAppLink,
   EMAIL,
@@ -29,8 +29,8 @@ import {
 } from "@/lib/validations";
 import { MODEL_REQUEST_EVENT, type ModelRequestDetail } from "@/lib/events";
 
-const socialIcons: Record<string, LucideIcon> = {
-  whatsapp: MessageCircle,
+const socialIcons: Record<string, ComponentType<{ className?: string }>> = {
+  whatsapp: WhatsAppIcon,
   mail: Mail,
   linkedin: Linkedin,
   instagram: Instagram,
@@ -161,7 +161,7 @@ export default function ContactSection() {
                   className="group relative flex items-center gap-4 border-b border-slate-300 py-5 dark:border-slate-700"
                 >
                   <span
-                    className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] transition-colors duration-300 ${
+                    className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-colors duration-300 ${
                       social.highlight
                         ? "bg-emerald-700 text-white"
                         : "group-hover:bg-accent bg-slate-200 text-slate-800 group-hover:text-white dark:bg-slate-800 dark:text-slate-200"
@@ -337,7 +337,7 @@ export default function ContactSection() {
                   rel="noopener noreferrer"
                   className="btn-whatsapp w-full"
                 >
-                  <MessageCircle className="h-4 w-4" />
+                  <WhatsAppIcon className="h-[18px] w-[18px]" />
                   Enviar também pelo WhatsApp
                 </a>
               ) : null}

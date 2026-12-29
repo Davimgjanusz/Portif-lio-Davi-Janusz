@@ -64,18 +64,18 @@ export default function Navbar() {
   }, [open]);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
-        scrolled || open
-          ? "border-slate-200 bg-slate-50/90 backdrop-blur-md dark:border-slate-800 dark:bg-[#090D16]/90"
-          : "border-transparent bg-transparent"
-      }`}
-    >
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4">
+      {/* Ao rolar, a barra vira uma pílula de vidro flutuando sobre a página. */}
+      <div
+        className={`relative mx-auto max-w-[76rem] overflow-hidden rounded-3xl border transition-[background-color,border-color,box-shadow] duration-300 ${
+          scrolled || open
+            ? "border-slate-200/80 bg-white/70 shadow-[0_8px_32px_-12px_rgb(15_23_42/0.18)] backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-slate-900/70 dark:shadow-[0_8px_32px_-12px_rgb(0_0_0/0.6)]"
+            : "border-transparent bg-transparent"
+        }`}
+      >
       <nav
         aria-label="Navegação principal"
-        className={`container-page flex items-center justify-between gap-4 transition-[height] duration-300 ${
-          scrolled ? "h-16" : "h-20"
-        }`}
+        className="flex h-16 items-center justify-between gap-4 pl-4 pr-2.5 sm:pl-6"
       >
         <a
           href="#inicio"
@@ -90,8 +90,8 @@ export default function Navbar() {
           {marker ? (
             <li
               aria-hidden="true"
-              className="bg-accent absolute -bottom-1 h-[3px] rounded-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
-              style={{ left: marker.left + 14, width: marker.width - 28 }}
+              className="absolute inset-y-0 rounded-full bg-slate-900/[0.06] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] dark:bg-white/10"
+              style={{ left: marker.left, width: marker.width }}
             />
           ) : null}
           {navLinks.map((link) => (
@@ -99,7 +99,7 @@ export default function Navbar() {
               <a
                 href={link.href}
                 aria-current={active === link.href ? "true" : undefined}
-                className={`block px-3.5 py-2 text-sm font-medium transition-colors hover:text-slate-900 dark:hover:text-slate-50 ${
+                className={`relative block rounded-full px-4 py-2 text-sm font-medium transition-colors hover:text-slate-900 dark:hover:text-slate-50 ${
                   active === link.href
                     ? "text-slate-900 dark:text-slate-50"
                     : "text-slate-600 dark:text-slate-400"
@@ -130,36 +130,30 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Quanto da página já foi lido */}
-      <div
-        aria-hidden="true"
-        className="progresso-pagina bg-accent absolute inset-x-0 -bottom-px h-0.5"
-      />
-
-      {/* Menu mobile: ocupa a tela toda */}
+      {/* Menu mobile: abre dentro da própria pílula */}
       <div
         id="menu-mobile"
         hidden={!open}
-        className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-slate-200 bg-slate-50 lg:hidden dark:border-slate-800 dark:bg-[#090D16]"
+        className="max-h-[calc(100dvh-6rem)] overflow-y-auto border-t border-slate-200/80 lg:hidden dark:border-white/10"
       >
-        <ul className="container-page flex flex-col py-6">
+        <ul className="flex flex-col px-5 py-4 sm:px-6">
           {navLinks.map((link, index) => (
             <li
               key={link.href}
-              className="surgir border-b border-slate-200 dark:border-slate-800"
+              className="surgir border-b border-slate-200/80 last:border-0 dark:border-white/10"
               style={{ "--espera": `${index * 60}ms` } as React.CSSProperties}
             >
               <a
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="hover:text-accent-text block py-5 font-display text-2xl font-bold tracking-tight text-slate-900 transition-colors dark:text-slate-50"
+                className="hover:text-accent-text block py-4 font-display text-2xl font-bold tracking-tight text-slate-900 transition-colors dark:text-slate-50"
               >
                 {link.label}
               </a>
             </li>
           ))}
           <li
-            className="surgir pt-8"
+            className="surgir pb-2 pt-6"
             style={{ "--espera": "260ms" } as React.CSSProperties}
           >
             <a
@@ -172,6 +166,15 @@ export default function Navbar() {
             </a>
           </li>
         </ul>
+      </div>
+
+      {/* Quanto da página já foi lido */}
+      <div
+        aria-hidden="true"
+        className={`progresso-pagina bg-accent absolute inset-x-0 bottom-0 h-0.5 transition-opacity duration-300 ${
+          scrolled && !open ? "opacity-100" : "opacity-0"
+        }`}
+      />
       </div>
     </header>
   );

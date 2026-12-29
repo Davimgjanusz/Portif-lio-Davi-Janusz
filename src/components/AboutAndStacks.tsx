@@ -52,7 +52,7 @@ export default function AboutAndStacks() {
         </p>
 
         {/* Diferenciais */}
-        <div className="mt-20 grid border-y border-slate-300 sm:mt-24 lg:grid-cols-3 dark:border-slate-700">
+        <div className="mt-20 grid gap-4 sm:mt-24 lg:grid-cols-3 lg:gap-5">
           {differentials.map((item, i) => {
             const Icon = differentialIcons[item.icon] ?? Layers;
             return (
@@ -61,9 +61,11 @@ export default function AboutAndStacks() {
                 data-luz
                 data-revelar
                 style={ordem(i)}
-                className="border-slate-300 py-9 max-lg:[&+&]:border-t lg:px-9 lg:py-12 lg:[&+&]:border-l dark:border-slate-700"
+                className="card-surface overflow-hidden p-7 sm:p-9"
               >
-                <Icon className="text-accent-text h-9 w-9" strokeWidth={1.6} />
+                <span className="text-accent-text inline-grid h-12 w-12 place-items-center rounded-2xl bg-[rgb(var(--accent)/0.1)] ring-1 ring-inset ring-[rgb(var(--accent)/0.18)]">
+                  <Icon className="h-6 w-6" strokeWidth={1.8} />
+                </span>
                 <h3 className="mt-6 font-display text-xl font-bold leading-tight tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
                   {item.title}
                 </h3>

@@ -3,7 +3,8 @@
 import { Fragment, useEffect, useRef } from "react";
 import Image from "next/image";
 import Typed from "typed.js";
-import { ArrowRight, Code2, MessageCircle } from "lucide-react";
+import { ArrowRight, Code2 } from "lucide-react";
+import WhatsAppIcon from "@/components/icones/WhatsAppIcon";
 import { WHATSAPP_LINK } from "@/data/socials";
 import CampoDeTracos from "./efeitos/CampoDeTracos";
 import Contador from "./efeitos/Contador";
@@ -73,7 +74,7 @@ export default function Hero() {
       <div className="container-page grid items-center gap-x-12 gap-y-14 pb-14 pt-10 sm:pt-14 lg:min-h-[calc(100svh-5rem-6.6rem)] lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)] lg:py-8">
         <div>
           {/* Badge de status */}
-          <span className="surgir inline-flex items-center gap-2.5 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+          <span className="surgir inline-flex items-center gap-2.5 rounded-full border border-emerald-600/20 bg-emerald-50/80 py-1.5 pl-3 pr-3.5 text-sm font-semibold text-emerald-700 backdrop-blur-sm dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-400">
             <span className="relative flex h-2.5 w-2.5">
               <span className="absolute inline-flex h-full w-full animate-soft-pulse rounded-full bg-emerald-500" />
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
@@ -102,7 +103,7 @@ export default function Hero() {
             className="surgir mt-4 max-w-[38rem] text-base leading-relaxed text-slate-700 sm:text-lg dark:text-slate-300"
             style={espera(540)}
           >
-            Sou Davi Garcia, desenvolvedor de aplicações web e automação.
+            Sou Davi Janusz, desenvolvedor de aplicações web e automação.
             Projeto, publico e mantenho sistemas que organizam processos,
             substituem planilhas manuais e devolvem horas de trabalho a quem
             toca o negócio.
@@ -122,7 +123,7 @@ export default function Hero() {
               rel="noopener noreferrer"
               className="btn-whatsapp !px-6 !py-3.5 !text-base"
             >
-              <MessageCircle className="h-4 w-4" />
+              <WhatsAppIcon className="h-[18px] w-[18px]" />
               Falar no WhatsApp
             </a>
           </div>

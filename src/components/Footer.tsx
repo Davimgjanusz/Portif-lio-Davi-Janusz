@@ -1,15 +1,15 @@
-import type { LucideIcon } from "lucide-react";
+import type { ComponentType } from "react";
 import {
   Github,
   Instagram,
   Linkedin,
   Mail,
-  MessageCircle,
 } from "lucide-react";
+import WhatsAppIcon from "@/components/icones/WhatsAppIcon";
 import { socials } from "@/data/socials";
 
-const icons: Record<string, LucideIcon> = {
-  whatsapp: MessageCircle,
+const icons: Record<string, ComponentType<{ className?: string }>> = {
+  whatsapp: WhatsAppIcon,
   mail: Mail,
   linkedin: Linkedin,
   instagram: Instagram,
@@ -53,7 +53,7 @@ export default function Footer() {
 
         <p
           data-revelar
-          className="mt-14 font-display text-[clamp(2.2rem,5.5vw,4.65rem)] font-bold leading-none tracking-[-0.04em] text-slate-900 sm:mt-20 dark:text-slate-50"
+          className="mt-14 bg-gradient-to-b from-slate-900 via-slate-700 to-slate-400 bg-clip-text pb-[0.08em] font-display text-[clamp(2.2rem,5.5vw,4.65rem)] font-bold leading-none tracking-[-0.04em] text-transparent sm:mt-20 dark:from-slate-50 dark:via-slate-300 dark:to-slate-600"
         >
           Davi Garcia Machado Janusz
         </p>

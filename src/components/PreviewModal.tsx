@@ -57,7 +57,7 @@ export default function PreviewModal({ project, onClose }: PreviewModalProps) {
             {url}
           </p>
 
-          <div className="hidden rounded-[10px] bg-slate-100 p-1 md:flex dark:bg-slate-800">
+          <div className="hidden rounded-full bg-slate-100 p-1 md:flex dark:bg-slate-800">
             {sizes.map(({ id, label, Icon, value }) => (
               <button
                 key={id}
